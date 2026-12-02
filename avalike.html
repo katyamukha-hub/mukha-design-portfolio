@@ -3792,6 +3792,11 @@
   </main>
 
   <script data-avalike-init>
+    const avalikeCaseEvents = new AbortController();
+    const listenOnAvalike = (target, type, listener, options = {}) => {
+      target.addEventListener(type, listener, { ...options, signal: avalikeCaseEvents.signal });
+    };
+    window.addEventListener('avalike:leaving-case', () => avalikeCaseEvents.abort(), { once: true });
     const caseNav = document.querySelector('.case-nav');
     const caseSectionNav = document.querySelector('.case-section-nav');
     const caseSectionLinks = caseSectionNav ? Array.from(caseSectionNav.querySelectorAll('.case-section-nav__link')) : [];
@@ -3858,7 +3863,7 @@
       });
     };
 
-    document.addEventListener('click', (event) => {
+    listenOnAvalike(document, 'click', (event) => {
       const clickTarget = event.target instanceof Element ? event.target : event.target.parentElement;
       const link = clickTarget ? clickTarget.closest('.case-section-nav__link') : null;
 
@@ -3947,7 +3952,7 @@
       });
     }
 
-    window.addEventListener('scroll', () => {
+    listenOnAvalike(window, 'scroll', () => {
       updateCaseNavState();
       updateCaseSectionActive();
       if (caseTitle && caseTitle.getBoundingClientRect().bottom <= 0) {
@@ -3957,7 +3962,7 @@
         hideCaseSectionNav();
       }
     }, { passive: true });
-    window.addEventListener('resize', () => {
+    listenOnAvalike(window, 'resize', () => {
       updateCaseNavState();
       updateCaseSectionActive();
       if (caseTitle && caseTitle.getBoundingClientRect().bottom <= 0) {
@@ -3992,8 +3997,8 @@
       }, 900);
     };
 
-    window.addEventListener('scroll', updateBackToTopState, { passive: true });
-    window.addEventListener('resize', updateBackToTopState);
+    listenOnAvalike(window, 'scroll', updateBackToTopState, { passive: true });
+    listenOnAvalike(window, 'resize', updateBackToTopState);
     updateBackToTopState();
 
     if (backToTopButton) {

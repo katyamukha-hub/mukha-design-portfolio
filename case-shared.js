@@ -52,7 +52,13 @@
     const sizeObserver = new ResizeObserver(updateNavigation);
     sizeObserver.observe(caseNav);
     sizeObserver.observe(sectionNav);
+    window.addEventListener('avalike:leaving-case', () => sizeObserver.disconnect(), { once: true });
   }
 
+  window.addEventListener('avalike:leaving-case', () => {
+    window.removeEventListener('resize', updateNavigation);
+    window.removeEventListener('load', updateNavigation);
+    activeLinkObserver.disconnect();
+  }, { once: true });
   requestAnimationFrame(updateNavigation);
 })();

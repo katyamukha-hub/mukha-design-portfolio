@@ -40,10 +40,21 @@
 
   const keepPlayerConnected = (cover, main) => {
     const player = video.parentElement;
+    const snapshots = [];
+    const remember = element => ({
+      element,
+      attributes: [...element.attributes].map(attribute => [attribute.name, attribute.value])
+    });
+    const playerSnapshot = remember(player);
+    const restoreAttributes = ({ element, attributes }) => {
+      for (const name of element.getAttributeNames()) element.removeAttribute(name);
+      for (const [name, value] of attributes) element.setAttribute(name, value);
+    };
     // Some browsers restart media when a playing element is reparented.
     // Keep its original ancestor chain and align the player over the case slot.
     for (let child = player; child.parentElement !== document.body;) {
       const parent = child.parentElement;
+      snapshots.push({ ...remember(parent), child, children: [...parent.childNodes] });
       for (const sibling of [...parent.children]) {
         if (sibling !== child) sibling.remove();
       }
@@ -58,6 +69,7 @@
     cover.setAttribute("aria-label", video.getAttribute("aria-label"));
     player.setAttribute("aria-hidden", "true");
     const align = () => {
+      if (!active) return;
       const bounds = cover.getBoundingClientRect();
       Object.assign(player.style, {
         left: bounds.left + window.scrollX + "px",
@@ -71,9 +83,27 @@
     observer.observe(main);
     observer.observe(cover);
     window.addEventListener("resize", align, { passive: true });
-    document.fonts.ready.then(align);
+    let active = true;
+    document.fonts.ready.then(() => { if (active) align(); });
     align();
-    return align;
+    return {
+      align,
+      restore() {
+        active = false;
+        observer.disconnect();
+        window.removeEventListener("resize", align);
+        restoreAttributes(playerSnapshot);
+        for (const snapshot of snapshots) {
+          restoreAttributes(snapshot);
+          let afterChild = false;
+          for (const node of snapshot.children) {
+            if (node === snapshot.child) { afterChild = true; continue; }
+            if (afterChild) snapshot.element.append(node);
+            else snapshot.element.insertBefore(node, snapshot.child);
+          }
+        }
+      }
+    };
   };
 
   const prepareStyles = async (caseDocument, styles) => {
@@ -155,19 +185,20 @@
       }
 
       const source = { rect: video.getBoundingClientRect(), radius: getComputedStyle(video).borderRadius };
-      const canMovePlayer = typeof Element.prototype.moveBefore === "function";
+      const homeScroll = { x: scrollX, y: scrollY };
+      const homeTitle = document.title;
+      const homeBodyClass = document.body.className;
+      const homeVideoAttributes = ["class", "width", "height", "aria-label"].map(name => [name, video.getAttribute(name)]);
       const originalMain = video.closest("main");
       const homeContent = [...document.body.children].filter(element =>
-        !element.matches("script, .email-toast") && (canMovePlayer || element !== originalMain)
+        !element.matches("script, .email-toast") && element !== originalMain
       );
       history.pushState(null, "", destination);
       caseMounted = true;
-      window.addEventListener("popstate", () => location.reload(), { once: true });
-      window.dispatchEvent(new Event("avalike:leaving-home"));
+      window.dispatchEvent(new CustomEvent("avalike:leaving-home", { detail: { reversible: true } }));
       homeStyles.forEach(style => style.remove());
       caseStyles.forEach(({ style, media }) => { style.media = media; });
       document.body.append(main);
-      if (canMovePlayer) player.moveBefore(video, null);
       video.className = destinationVideoClass;
       video.setAttribute("aria-label", destinationVideoLabel);
       video.width = video.videoWidth || 1920;
@@ -177,20 +208,88 @@
       document.title = caseDocument.title;
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-      let alignPlayer;
-      if (!canMovePlayer) {
-        player.remove();
-        alignPlayer = keepPlayerConnected(cover, main);
-        player = video.parentElement;
-      }
+      player.remove();
+      const livePlayer = keepPlayerConnected(cover, main);
+      player = video.parentElement;
       if (!reducedMotion.matches && typeof player.animate === "function") {
-        animateCover(cover, player, source, alignPlayer);
+        animateCover(cover, player, source, livePlayer.align);
       }
       video.play().catch(() => {});
       const heading = main.querySelector("h1");
       heading?.setAttribute("tabindex", "-1");
       heading?.focus({ preventScroll: true });
       await initCase(init);
+
+      let returning = false;
+      const navigationEvents = new AbortController();
+      const returnHome = async (updateHistory) => {
+        if (returning) return;
+        returning = true;
+        const from = player.getBoundingClientRect();
+        const fromRadius = getComputedStyle(player).borderRadius;
+        player.getAnimations().forEach(animation => animation.cancel());
+        window.dispatchEvent(new Event("avalike:leaving-case"));
+        if (updateHistory) history.back();
+        main.remove();
+        caseStyles.forEach(({ style }) => style.remove());
+        homeStyles.forEach(style => document.head.append(style));
+        document.body.className = homeBodyClass;
+        document.title = homeTitle;
+        homeContent.forEach(element => document.body.append(element));
+        livePlayer.restore();
+        homeVideoAttributes.forEach(([name, value]) => {
+          if (value === null) video.removeAttribute(name);
+          else video.setAttribute(name, value);
+        });
+        window.scrollTo({ left: homeScroll.x, top: homeScroll.y, behavior: "instant" });
+        window.dispatchEvent(new Event("avalike:returned-home"));
+        const target = player.getBoundingClientRect();
+        const targetRadius = getComputedStyle(player).borderRadius;
+        const originalStyle = player.getAttribute("style");
+        const frame = (rect, borderRadius) => ({
+          left: `${rect.left}px`, top: `${rect.top}px`,
+          width: `${rect.width}px`, height: `${rect.height}px`, borderRadius
+        });
+        root.classList.remove("is-avalike-arriving");
+        root.classList.add("is-avalike-returning");
+        player.setAttribute("data-avalike-return-player", "");
+        Object.assign(player.style, { ...frame(from, fromRadius), margin: "0", right: "auto", bottom: "auto" });
+        let animation;
+        try {
+          if (!reducedMotion.matches) {
+            const start = frame(from, fromRadius);
+            animation = player.animate([
+              { ...start, offset: 0 },
+              { ...start, offset: 0.1, easing: "cubic-bezier(.4,0,.25,1)" },
+              { ...frame(target, targetRadius), offset: 1 }
+            ], { duration: 1000, fill: "both" });
+            window.addEventListener("resize", () => animation.cancel(), { once: true, signal: navigationEvents.signal });
+            await animation.finished.catch(() => {});
+          }
+        } finally {
+          animation?.cancel();
+          player.removeAttribute("data-avalike-return-player");
+          if (originalStyle === null) player.removeAttribute("style");
+          else player.setAttribute("style", originalStyle);
+          root.classList.remove("is-avalike-returning");
+          navigationEvents.abort();
+          opening = false;
+          link.focus({ preventScroll: true });
+          window.dispatchEvent(new Event("resize"));
+        }
+      };
+      document.addEventListener("click", event => {
+        const homeLink = event.target.closest?.('[data-case-header] a[href*="from=case"]');
+        if (!homeLink || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        returnHome(true);
+      }, { capture: true, signal: navigationEvents.signal });
+      window.addEventListener("popstate", () => {
+        if (returning) return;
+        if (location.href === homeURL) returnHome(false);
+        else location.reload();
+      }, { signal: navigationEvents.signal });
     } catch (error) {
       console.warn("Avalike live transition unavailable", error);
       if (caseMounted) {

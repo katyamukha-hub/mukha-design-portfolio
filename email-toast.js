@@ -43,6 +43,10 @@
     if (!element || element.dataset.emailCopyBound) return;
     element.dataset.emailCopyBound = 'true';
     const desktop = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+    const bindingEvents = new AbortController();
+    const listen = (target, type, listener, options = {}) => {
+      target.addEventListener(type, listener, { ...options, signal: bindingEvents.signal });
+    };
     let cursor = document.querySelector('.contacts-copy-cursor');
     if (!cursor) {
       cursor = document.createElement('div');
@@ -62,7 +66,7 @@
     element.setAttribute('role', 'button');
     element.setAttribute('tabindex', '0');
     element.setAttribute('aria-label', 'Скопировать email katya@mukha.design');
-    document.addEventListener('pointermove', event => {
+    listen(document, 'pointermove', event => {
       if (!desktop.matches || event.pointerType === 'touch') { reset(); return; }
       const bounds = element.getBoundingClientRect();
       const inside = event.clientX >= bounds.left && event.clientX <= bounds.right &&
@@ -73,10 +77,16 @@
       cursor.classList.add('is-visible');
       container?.classList.add('is-email-hover');
     });
+    if (element.closest('main.page')) {
+      listen(window, 'avalike:leaving-case', () => {
+        bindingEvents.abort();
+        reset();
+      }, { once: true });
+    }
     element.addEventListener('pointerleave', reset);
-    window.addEventListener('scroll', reset, { passive: true });
-    window.addEventListener('blur', reset);
-    desktop.addEventListener('change', reset);
+    listen(window, 'scroll', reset, { passive: true });
+    listen(window, 'blur', reset);
+    listen(desktop, 'change', reset);
     const activate = async event => {
       const keyboard = event.detail === 0;
       if (!(await copy('katya@mukha.design'))) {

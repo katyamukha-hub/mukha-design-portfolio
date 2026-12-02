@@ -1134,7 +1134,8 @@
       width: 100%;
       height: auto;
       transform-origin: center;
-      transition: transform 0.65s cubic-bezier(0.42, 0, 0.2, 1);
+      box-shadow: 0 0 0 rgba(33, 34, 34, 0);
+      transition: transform 0.65s cubic-bezier(0.42, 0, 0.2, 1), box-shadow 0.45s ease;
     }
 
     .facts-screen__photo {
@@ -1151,6 +1152,7 @@
     }
     .facts-screen__gallery img:hover {
       transform: scale(4.4146);
+      box-shadow: 0 2px 6px rgba(33, 34, 34, 0.16), 0 0.5px 1.5px rgba(33, 34, 34, 0.08);
       animation: post-office-photo-grow 680ms ease-out;
     }
 
@@ -1165,7 +1167,7 @@
       .facts-screen__gallery img:hover { animation: none; }
     }
     @media (max-width: 767px), (hover: none) {
-      .facts-screen__gallery img:hover { animation: none; }
+      .facts-screen__gallery img:hover { animation: none; box-shadow: none; }
     }
     .facts-screen__photo:nth-child(6n + 1) img { transform-origin: left center; }
     .facts-screen__photo:nth-child(6n) img { transform-origin: right center; }
@@ -1344,6 +1346,7 @@
       display: block;
       width: 20px;
       height: 20px;
+      filter: drop-shadow(0 4px 8px rgba(68, 102, 243, 0.22));
       pointer-events: none;
       opacity: 0;
       transform: translate(-50%, -50%);
@@ -1452,9 +1455,9 @@
 
     .case-screen__visual :is(img, video) {
       display: block;
-      width: auto;
+      width: 100%;
       max-width: 100%;
-      max-height: 562px;
+      max-height: none;
       height: auto;
       cursor: none;
     }
@@ -1467,15 +1470,35 @@
     .case-screen__content {
       grid-column: 5 / span 8;
       grid-row: 1;
-      width: fit-content;
+      width: 100%;
       max-width: 100%;
       margin: 92.5px 0 0 auto;
       cursor: auto;
     }
 
     .case-screen__visual {
-      width: fit-content;
+      width: 100%;
       max-width: 100%;
+    }
+
+    @media (min-width: 1440px) {
+      .case-screen__content {
+        grid-column: 6 / span 7;
+      }
+    }
+
+    .is-avalike-returning [data-avalike-return-player] {
+      position: fixed !important;
+      z-index: 100;
+      max-width: none;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .is-avalike-returning [data-avalike-return-player] video {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: contain;
     }
 
     .case-screen__cover-link:is(:hover, :focus-visible) {
@@ -2277,8 +2300,8 @@
 
   </style>
   <link rel="stylesheet" href="mobile-navigation.css" />
-  <link rel="stylesheet" href="email-toast.css?v=shine-10" />
-  <script src="email-toast.js" defer></script>
+  <link rel="stylesheet" href="email-toast.css?v=shadow-11" />
+  <script src="email-toast.js?v=return-2" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css" />
   <script src="mobile-navigation.js" defer></script>
 </head>
@@ -2572,9 +2595,19 @@
   </nav>
   <script>
     const homePageEvents = new AbortController();
-    window.addEventListener("avalike:leaving-home", () => homePageEvents.abort(), { once: true });
+    let homePageSuspended = false;
+    window.addEventListener("avalike:leaving-home", event => {
+      if (event.detail?.reversible) homePageSuspended = true;
+      else homePageEvents.abort();
+    });
+    window.addEventListener("avalike:returned-home", () => {
+      homePageSuspended = false;
+      window.dispatchEvent(new Event('resize'));
+    });
     const listenOnHome = (target, type, listener, options = {}) => {
-      target.addEventListener(type, listener, { ...options, signal: homePageEvents.signal });
+      target.addEventListener(type, event => {
+        if (!homePageSuspended) listener(event);
+      }, { ...options, signal: homePageEvents.signal });
     };
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     const navigationEntry = performance.getEntriesByType("navigation")[0];
@@ -4042,7 +4075,7 @@
     }, { once: true });
 
   </script>
-  <script src="avalike-transition.js?v=4"></script>
+  <script src="avalike-transition.js?v=5"></script>
   <script src="mendi-transition.js?v=1"></script>
 </body>
 </html>

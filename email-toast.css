@@ -60,6 +60,7 @@
       overflow: hidden;
       border-radius: 999px;
       background: #4466f3;
+      filter: drop-shadow(0 4px 8px rgba(68, 102, 243, 0.22));
       pointer-events: none;
       opacity: 0;
       transform: translate(-50%, -50%);

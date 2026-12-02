@@ -51,6 +51,7 @@
     document.body.appendChild(definitions);
   }
   mobile.addEventListener('change', syncMobileChrome);
+  window.addEventListener('avalike:leaving-case', () => mobile.removeEventListener('change', syncMobileChrome), { once: true });
   syncMobileChrome();
   window.siteEmailCopy.bind(email, { container: footer });
 })();
