@@ -142,9 +142,9 @@
     .hero__top-links a::after {
       position: absolute;
       right: 0;
-      bottom: 0;
+      bottom: var(--underline-pixel-offset, 0px);
       left: 0;
-      height: 1.3px;
+      height: var(--underline-pixel-height, 1.3px);
       background: currentColor;
       content: "";
       clip-path: inset(0 100% 0 0);
@@ -295,7 +295,7 @@
     }
 
     .hero__email.is-copied .hero__copy-checks path + path {
-      transition-delay: 135ms;
+      transition-delay: 310ms;
     }
 
     .hero__copy-confirmation {
@@ -1136,7 +1136,7 @@
     }
 
     .facts-screen__photo {
-      transition: opacity 0.4s ease, z-index 0s 0.65s;
+      transition: opacity 0.35s ease, z-index 0s 0.65s;
     }
     .facts-screen__photo:hover {
       z-index: 20;
@@ -1144,10 +1144,27 @@
     }
     @media (hover: hover) and (min-width: 768px) {
       .facts-screen__gallery:has(img:hover) .facts-screen__photo:not(:has(img:hover)) {
-        opacity: 0.5;
+        opacity: 0.7;
       }
     }
-    .facts-screen__gallery img:hover { transform: scale(4.4146); }
+    .facts-screen__gallery img:hover {
+      transform: scale(4.4146);
+      animation: post-office-photo-grow 680ms ease-out;
+    }
+
+    @keyframes post-office-photo-grow {
+      0% { transform: scale(1); }
+      65% { transform: scale(4.72); }
+      82% { transform: scale(4.34); }
+      100% { transform: scale(4.4146); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .facts-screen__gallery img:hover { animation: none; }
+    }
+    @media (max-width: 767px), (hover: none) {
+      .facts-screen__gallery img:hover { animation: none; }
+    }
     .facts-screen__photo:nth-child(6n + 1) img { transform-origin: left center; }
     .facts-screen__photo:nth-child(6n) img { transform-origin: right center; }
 
@@ -1168,6 +1185,33 @@
     @media (prefers-reduced-motion: reduce) {
       .facts-screen__gallery img,
       .facts-screen__photo { transition: none; }
+    }
+
+    /* Media placeholders reserve the final image space before loading. */
+    :where([data-media-skeleton]) { position: relative; }
+    [data-media-skeleton]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(105deg, rgba(66, 66, 66, 0.06) 25%, rgba(66, 66, 66, 0.04) 45%, rgba(66, 66, 66, 0.06) 65%);
+      background-size: 250% 100%;
+      animation: media-skeleton-pulse 1.8s ease-in-out infinite;
+      transition: opacity 0.3s ease;
+    }
+    [data-media-skeleton] > :is(img, video) { visibility: hidden; }
+    [data-media-skeleton].is-media-ready > :is(img, video) { visibility: visible; }
+    [data-media-skeleton].is-media-ready::after {
+      opacity: 0;
+      animation: none;
+    }
+    @keyframes media-skeleton-pulse {
+      from { background-position: 100% 0; }
+      to { background-position: -100% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-media-skeleton]::after { animation: none; transition: none; }
     }
 
     .facts-screen__gallery-indicator { display: none; }
@@ -1249,9 +1293,9 @@
     .contacts-screen__links a::after {
       position: absolute;
       right: 0;
-      bottom: 0;
+      bottom: var(--underline-pixel-offset, 0px);
       left: 0;
-      height: 1.3px;
+      height: var(--underline-pixel-height, 1.3px);
       background: currentColor;
       content: "";
       clip-path: inset(0 100% 0 0);
@@ -1297,6 +1341,19 @@
 
     .case-hover-cursor.is-visible {
       opacity: 1;
+      animation: case-cursor-grow 780ms cubic-bezier(0.22, 0.75, 0.3, 1);
+    }
+
+    @keyframes case-cursor-grow {
+      0% { transform: translate(-50%, -50%) scale(0.051282, 0.285714) rotate(-5deg); }
+      52% { transform: translate(-50%, -50%) scale(1.13, 0.94) rotate(2deg); }
+      72% { transform: translate(-50%, -50%) scale(0.96, 1.06) rotate(-1deg); }
+      87% { transform: translate(-50%, -50%) scale(1.025, 0.99) rotate(0.3deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .case-hover-cursor.is-visible { animation: none; }
     }
 
     .case-hover-cursor.is-case-hover {
@@ -1429,7 +1486,7 @@
       letter-spacing: 0;
       font-synthesis: none;
       color: var(--text);
-      margin-top: 20px;
+      margin-top: 16px;
       position: relative;
       top: 0;
     }
@@ -1649,7 +1706,7 @@
         top: auto;
         right: auto;
         bottom: auto;
-        margin-top: 20px;
+        margin-top: 16px;
         width: 100%;
         max-width: 100%;
         visibility: visible;
@@ -2121,13 +2178,13 @@
 
     @media (max-width: 999px) {
       .case-screen__footer {
-        margin-top: 16px;
+        margin-top: 12px;
       }
     }
 
     @media (max-width: 699px) {
       .case-screen__footer {
-        margin-top: 12px;
+        margin-top: 8px;
       }
     }
 
@@ -2202,7 +2259,7 @@
 
   </style>
   <link rel="stylesheet" href="mobile-navigation.css" />
-  <link rel="stylesheet" href="email-toast.css" />
+  <link rel="stylesheet" href="email-toast.css?v=shine-6" />
   <script src="email-toast.js" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css" />
   <script src="mobile-navigation.js" defer></script>
@@ -2211,6 +2268,10 @@
   <script>
     {
       const homeURL = new URL(location.href);
+      if (homeURL.searchParams.get("skeleton") === "1") {
+        document.documentElement.classList.add("skeleton-preview");
+        document.body.classList.add("skip-home-intro", "is-loaded", "is-fly-complete");
+      }
       if (homeURL.searchParams.get("from") === "case") {
         document.body.classList.add("skip-home-intro", "is-loaded", "is-fly-complete");
         homeURL.searchParams.delete("from");
@@ -2234,11 +2295,11 @@
     <img class="is-copied-icon" src="assets/Icons/copied_coursor.svg" alt="">
   </div>
   <div class="loader-screen" aria-hidden="true">
-    <img class="loader-fly" src="mukha.jpg" alt="">
+    <img class="loader-fly" src="mukha.jpg" alt="" width="183" height="211">
   </div>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__mukha" src="mukha.jpg" alt="">
+      <img class="hero__mukha" src="mukha.jpg" alt="" width="183" height="211">
       <span class="hero__mukha-overlay" aria-hidden="true"></span>
       <div class="hero__katya" data-svg-src="Katya.svg">
         <img src="Katya.svg" alt="Katya Mukha">
@@ -2258,7 +2319,7 @@
         <p id="hero-title">
           <span class="hero__line">привет, я&nbsp;Катя <img class="hero__arrow" src="assets/Icons/arrow.svg" alt=""> продуктовый дизайнер</span>
           <span class="hero__line">с&nbsp;инженерной базой и&nbsp;17-летним опытом</span>
-          <span class="hero__line">в&nbsp;<em class="hero__photo-trigger" tabindex="0">документальной фотографии<span class="hero__photo-cue" aria-hidden="true"><span class="hero__photo-thumbs"><img src="assets/photo/3.png" alt=""><img src="assets/photo/4.png" alt=""><img src="assets/photo/5.png" alt=""></span></span></em></span>
+          <span class="hero__line">в&nbsp;<em class="hero__photo-trigger" tabindex="0">документальной фотографии<span class="hero__photo-cue" aria-hidden="true"><span class="hero__photo-thumbs"><img src="assets/photo/3.png" alt="" width="932" height="1030"><img src="assets/photo/4.png" alt="" width="776" height="1036"><img src="assets/photo/5.png" alt="" width="796" height="1047"></span></span></em></span>
         </p>
         <div class="hero__top-links">
           <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""><span>cv</span></a>
@@ -2267,12 +2328,12 @@
       </div>
 
       <div class="hero__photo-stack" role="region" aria-label="Документальные фотографии" aria-hidden="true" tabindex="-1">
-        <img src="assets/photo/1.png" alt="">
-        <img src="assets/photo/2.png" alt="">
-        <img src="assets/photo/3.png" alt="">
-        <img src="assets/photo/4.png" alt="">
-        <img src="assets/photo/5.png" alt="">
-        <img src="assets/photo/6.png" alt="">
+        <img src="assets/photo/1.png" alt="" width="932" height="1166">
+        <img src="assets/photo/2.png" alt="" width="932" height="618">
+        <img src="assets/photo/3.png" alt="" width="932" height="1030">
+        <img src="assets/photo/4.png" alt="" width="776" height="1036">
+        <img src="assets/photo/5.png" alt="" width="796" height="1047">
+        <img src="assets/photo/6.png" alt="" width="704" height="939">
       </div>
 
       <div class="hero__status" aria-label="Доступна для работы в Москве">
@@ -2304,7 +2365,7 @@
       </div>
 
       <a class="case-screen__content case-screen__cover-link" href="avalike.html" aria-label="Смотреть кейс Avalike" data-avalike-link>
-        <figure class="case-screen__visual" data-avalike-cover>
+        <figure class="case-screen__visual" data-media-skeleton data-avalike-cover>
           <video poster="assets/images/avalike/avalike-case-hero-character-poster.jpg" width="1301" height="845" autoplay muted playsinline loop preload="metadata" aria-label="Обложка кейса Avalike">
               <source src="assets/images/avalike/avalike-case-hero-720p.mp4" media="(max-width: 767px)" type="video/mp4">
               <source src="assets/images/avalike/avalike-case-hero-1080p.mp4" media="(max-width: 1439px)" type="video/mp4">
@@ -2328,13 +2389,13 @@
       </div>
 
       <div class="case-screen__content">
-        <figure class="case-screen__visual">
-          <img src="assets/images/skillshare/skillshare-case-hero.png" alt="Обложка кейса Skillshare">
+        <figure class="case-screen__visual" data-media-skeleton>
+          <img src="assets/images/skillshare/skillshare-case-hero.png" alt="Обложка кейса Skillshare" width="2787" height="1774">
         </figure>
 
         <footer class="case-screen__footer">
           <p class="case-screen__caption">Product Designer, iOS, core flows</p>
-          <p class="case-screen__count">25/26</p>
+          <p class="case-screen__count">24/25</p>
         </footer>
       </div>
     </section>
@@ -2349,18 +2410,13 @@
       </div>
 
       <div class="case-screen__content">
-        <figure class="case-screen__visual">
-          <video poster="assets/images/mendi/mendi-flow-poster.jpg?v=2" width="1920" height="1080" autoplay muted playsinline loop preload="metadata" style="aspect-ratio:16/9;border-radius:0" aria-label="Mendi: поиск Omega-3 и настройка графика приёма">
-            <source src="assets/images/mendi/mendi-flow-mobile.mp4?v=2" media="(max-width: 767px)" type="video/mp4">
-            <source src="assets/images/mendi/mendi-flow-4k.mp4?v=2" media="(min-width: 1440px), (min-resolution: 2dppx)" type="video/mp4">
-            <source src="assets/images/mendi/mendi-flow.webm?v=2" type="video/webm">
-            <source src="assets/images/mendi/mendi-flow-desktop.mp4?v=2" type="video/mp4">
-          </video>
+        <figure class="case-screen__visual" data-media-skeleton>
+          <img src="assets/images/mendi/mendi-case-hero.png" width="1901" height="1290" loading="lazy" decoding="async" alt="Интерфейс приложения Mendi">
         </figure>
 
         <footer class="case-screen__footer">
           <p class="case-screen__caption">Product Designer, iOS, core flows</p>
-          <p class="case-screen__count">25/26</p>
+          <p class="case-screen__count">24/25</p>
         </footer>
       </div>
     </section>
@@ -2373,13 +2429,12 @@
       </div>
 
       <div class="case-screen__content">
-        <figure class="case-screen__visual">
-          <img src="assets/images/friends/friends-cover-1440.png" alt="Обложка кейса «Дружи со мной нет —»">
+        <figure class="case-screen__visual" data-media-skeleton>
+          <img src="assets/images/friends/friends-cover-1440.png" alt="Обложка кейса «Дружи со мной нет —»" width="1440" height="653">
         </figure>
 
         <footer class="case-screen__footer">
-          <p class="case-screen__caption">Product Designer, web + mobile, end-to-end core flows</p>
-          <p class="case-screen__count">26/26</p>
+          <p class="case-screen__count">2005</p>
         </footer>
       </div>
     </section>
@@ -2392,55 +2447,55 @@
       <span class="facts-screen__marker" style="--marker-x:9.3056vw;--marker-y:683px">13</span>
       <span class="facts-screen__marker" style="--marker-x:58.5417vw;--marker-y:205px">16</span>
       <span class="facts-screen__marker" style="--marker-x:68.8194vw;--marker-y:205px">24</span>
-      <div class="facts-screen__portrait">
-        <img src="katya.png" alt="Катя Муха">
+      <div class="facts-screen__portrait" data-media-skeleton>
+        <img src="katya.png" alt="Катя Муха" width="325" height="417">
         <span class="facts-screen__marker facts-screen__marker--portrait" style="--portrait-x:25.93%;--portrait-y:12.99%">2</span>
         <span class="facts-screen__marker facts-screen__marker--portrait" style="--portrait-x:10.49%;--portrait-y:62.54%">6</span>
       </div>
       <article class="facts-screen__fact facts-screen__fact--one">
-        <span>Факт (1 — 3)</span>
+        <span>(1 — 3)</span>
         <h2>Окончила МГТУ им. Баумана</h2>
         <p>Изучала теоретическую и&nbsp;прикладную оптику, электронику, прикладную механику, цифровую обработку сигналов и&nbsp;проектирование оптических приборов.</p>
-        <img class="facts-screen__baumanka" src="assets/images/baumanka-notes.png" alt="Заметки по инженерному проекту">
+        <img class="facts-screen__baumanka" src="assets/images/baumanka-notes.png" alt="Заметки по инженерному проекту" width="348" height="246">
       </article>
       <article class="facts-screen__fact facts-screen__fact--two">
-        <span>Факт (2 — 3)</span>
+        <span>(2 — 3)</span>
         <h2>Веду художественную практику</h2>
         <p>Веду долгосрочные персональные документальные фотопроекты.</p>
-        <p>Финалист PORTRAITS – Hellerau Photography Award, финалист конкурса журнала «Отпечаток»</p>
-        <p>Коллективная выставка финалистов PORTRAITS – Hellerau Photography Award в&nbsp;Дрездене, коллективная выставка «Фотокнига: документ, история, объект» в&nbsp;PENNLAB Gallery</p>
-        <p>Исследовательская программа Музея современного искусства «Гараж»</p>
+        <p>Финалист PORTRAITS – Hellerau Photography Award, финалист конкурса журнала «Отпечаток».</p>
+        <p>Коллективная выставка финалистов PORTRAITS – Hellerau Photography Award в&nbsp;Дрездене, коллективная выставка «Фотокнига: документ, история, объект» в&nbsp;PENNLAB Gallery.</p>
+        <p>Исследовательская программа Музея современного искусства «Гараж».</p>
       </article>
       <article class="facts-screen__fact facts-screen__fact--three">
-        <span>Факт (3 — 3)</span>
+        <span>(3 — 3)</span>
         <h2>Сняла проект про Почту России</h2>
         <p>Я&nbsp;проехала более 6000 км по России, сняла 150+ почтовых отделений.<br>Проект попал в шорт-лист журнала «Отпечаток» и&nbsp;опубликован на ресурсе <a href="https://colta.ru/galleries/specials/29544-fotoproekt-katya-muha-otdeleniya#ad-image-0" target="_blank" rel="noopener noreferrer">colta</a>.</p>
       </article>
       <div class="facts-screen__gallery" id="post-office-gallery" aria-label="Фотографии проекта о почте России">
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-12.jpg" srcset="assets/images/post-offices/post-office-12.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>01</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-06.jpg" srcset="assets/images/post-offices/post-office-06.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>02</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-07.jpg" srcset="assets/images/post-offices/post-office-07.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>03</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-05.jpg" srcset="assets/images/post-offices/post-office-05.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>04</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-11.jpg" srcset="assets/images/post-offices/post-office-11.jpg 995w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>05</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-10.jpg" srcset="assets/images/post-offices/post-office-10.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>06</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-01.jpg" srcset="assets/images/post-offices/post-office-01.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>07</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-02.jpg" srcset="assets/images/post-offices/post-office-02.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>08</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-03.jpg" srcset="assets/images/post-offices/post-office-03.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>09</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-04.jpg" srcset="assets/images/post-offices/post-office-04.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>10</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-08.jpg" srcset="assets/images/post-offices/post-office-08.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>11</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-09.jpg" srcset="assets/images/post-offices/post-office-09.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>12</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-15.jpg" srcset="assets/images/post-offices/post-office-15.jpg 1988w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>13</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-16.jpg" srcset="assets/images/post-offices/post-office-16.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>14</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-17.jpg" srcset="assets/images/post-offices/post-office-17.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>15</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-18.jpg" srcset="assets/images/post-offices/post-office-18.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>16</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-19.jpg" srcset="assets/images/post-offices/post-office-19.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>17</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-21.jpg" srcset="assets/images/post-offices/post-office-21.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>18</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-22.jpg" srcset="assets/images/post-offices/post-office-22.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>19</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-23.jpg" srcset="assets/images/post-offices/post-office-23.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>20</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-24.jpg" srcset="assets/images/post-offices/post-office-24.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>21</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-26.jpg" srcset="assets/images/post-offices/post-office-26.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>22</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-27.jpg" srcset="assets/images/post-offices/post-office-27.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>23</figcaption></figure>
-        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-28.jpg" srcset="assets/images/post-offices/post-office-28.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>24</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-12.jpg" srcset="assets/images/post-offices/post-office-12.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>01</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-06.jpg" srcset="assets/images/post-offices/post-office-06.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="2002" height="1502"><figcaption>02</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-07.jpg" srcset="assets/images/post-offices/post-office-07.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="2002" height="1502"><figcaption>03</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-05.jpg" srcset="assets/images/post-offices/post-office-05.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="2002" height="1502"><figcaption>04</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-11.jpg" srcset="assets/images/post-offices/post-office-11.jpg 995w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="995" height="746"><figcaption>05</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-10.jpg" srcset="assets/images/post-offices/post-office-10.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>06</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-01.jpg" srcset="assets/images/post-offices/post-office-01.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="2002" height="1502"><figcaption>07</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-02.jpg" srcset="assets/images/post-offices/post-office-02.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="2002" height="1502"><figcaption>08</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-03.jpg" srcset="assets/images/post-offices/post-office-03.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="2002" height="1502"><figcaption>09</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-04.jpg" srcset="assets/images/post-offices/post-office-04.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="2002" height="1502"><figcaption>10</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-08.jpg" srcset="assets/images/post-offices/post-office-08.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>11</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-09.jpg" srcset="assets/images/post-offices/post-office-09.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>12</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-15.jpg" srcset="assets/images/post-offices/post-office-15.jpg 1988w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1988" height="1490"><figcaption>13</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-16.jpg" srcset="assets/images/post-offices/post-office-16.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>14</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-17.jpg" srcset="assets/images/post-offices/post-office-17.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>15</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-18.jpg" srcset="assets/images/post-offices/post-office-18.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>16</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-19.jpg" srcset="assets/images/post-offices/post-office-19.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>17</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-21.jpg" srcset="assets/images/post-offices/post-office-21.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>18</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-22.jpg" srcset="assets/images/post-offices/post-office-22.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>19</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-23.jpg" srcset="assets/images/post-offices/post-office-23.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>20</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-24.jpg" srcset="assets/images/post-offices/post-office-24.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>21</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-26.jpg" srcset="assets/images/post-offices/post-office-26.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>22</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-27.jpg" srcset="assets/images/post-offices/post-office-27.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>23</figcaption></figure>
+        <figure class="facts-screen__photo" data-media-skeleton><img src="assets/images/post-offices/post-office-28.jpg" srcset="assets/images/post-offices/post-office-28.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt="" width="1990" height="1492"><figcaption>24</figcaption></figure>
       </div>
       <div class="facts-screen__gallery-indicator" role="scrollbar" aria-label="Прокрутка фотографий" aria-controls="post-office-gallery" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
         <span class="facts-screen__gallery-indicator-thumb"></span>
@@ -2449,7 +2504,9 @@
 
     <section class="contacts-screen" id="contacts" aria-labelledby="contacts-title">
       <div class="contacts-screen__content">
-        <img class="contacts-screen__email" id="contacts-title" src="assets/images/mail-text.svg" alt="katya@mukha.design">
+        <span class="contacts-screen__email-wrap">
+          <img class="contacts-screen__email" id="contacts-title" src="assets/images/mail-text.svg" alt="katya@mukha.design">
+        </span>
         <button class="contacts-screen__copy" type="button" aria-label="Скопировать email">
           <img src="assets/Icons/copy_coursor.svg" alt="copy">
         </button>
@@ -2462,6 +2519,34 @@
       </div>
     </section>
   </main>
+  <script>
+    document.querySelectorAll('[data-media-skeleton]').forEach(frame => {
+      const media = frame.querySelector('img, video');
+      if (!media) return;
+      const reveal = () => {
+        if (!document.documentElement.classList.contains('skeleton-preview')) frame.classList.add('is-media-ready');
+      };
+      if (media.tagName === 'IMG') {
+        if (media.complete) reveal();
+        else {
+          media.addEventListener('load', reveal, { once: true });
+          media.addEventListener('error', reveal, { once: true });
+        }
+      } else {
+        media.addEventListener('loadeddata', reveal, { once: true });
+        media.addEventListener('error', reveal, { once: true });
+        if (media.readyState >= 2) reveal();
+        if (media.poster) {
+          const poster = new Image();
+          poster.onload = reveal;
+          poster.onerror = reveal;
+          poster.src = media.poster;
+        }
+      }
+    });
+  </script>
+  <noscript><style>[data-media-skeleton]::after { display: none; } [data-media-skeleton] > :is(img, video) { visibility: visible; }</style></noscript>
+
   <nav class="hero__top-links hero__top-links--floating" aria-label="CV и Telegram при прокрутке">
     <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt="">cv</a>
     <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt="">telegram</a>
@@ -3736,6 +3821,22 @@
       });
     });
 
+    const pixelAlignedLinks = [...document.querySelectorAll('.hero__top-links a, .contacts-screen__links a')];
+    const alignLinkUnderlines = () => {
+      const dpr = window.devicePixelRatio || 1;
+      const thickness = Math.max(1, Math.round(1.3 * dpr)) / dpr;
+      const positions = pixelAlignedLinks.map(link => link.getBoundingClientRect().bottom);
+      pixelAlignedLinks.forEach((link, index) => {
+        // Snap both edges of the line, independently of fractional parent positions.
+        const offset = positions[index] - Math.round(positions[index] * dpr) / dpr;
+        link.style.setProperty('--underline-pixel-height', `${thickness}px`);
+        link.style.setProperty('--underline-pixel-offset', `${offset}px`);
+      });
+    };
+    listenOnHome(window, 'resize', alignLinkUnderlines, { passive: true });
+    listenOnHome(window, 'load', alignLinkUnderlines, { once: true });
+    document.fonts.ready.then(alignLinkUnderlines);
+
     const parallaxGroups = [
       { elements: heroScreen.querySelectorAll(".hero__intro"), speed: 0.1 },
       { elements: heroScreen.querySelectorAll(".hero__katya"), speed: 0.24 },
@@ -3791,6 +3892,7 @@
         });
       });
       updateMobileCaseParallax();
+      alignLinkUnderlines();
       parallaxFrame = undefined;
     };
 
