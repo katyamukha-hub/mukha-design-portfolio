@@ -1102,146 +1102,80 @@
     }
 
     .facts-screen__gallery {
+      --photo-width: 5.8333333333vw;
+      /* 132px at 1440px; scale with the horizontal space between photos. */
+      --photo-row-gap: max(32px, calc((100vw - 2 * var(--page-padding) - 35vw) * 0.152777778));
       position: absolute;
       top: 1300px;
-      right: 36px;
-      left: 36px;
+      right: var(--page-padding);
+      left: var(--page-padding);
       display: grid;
-      grid-template-columns: repeat(7, 72px);
+      grid-template-columns: repeat(6, var(--photo-width));
+      grid-template-rows: repeat(4, auto);
       justify-content: space-between;
       column-gap: 0;
-      row-gap: min(134px, 9.5714vw);
+      row-gap: var(--photo-row-gap);
       overflow: visible;
+    }
+
+    .facts-screen__photo {
+      position: relative;
+      margin: 0;
+      min-width: 0;
+      align-self: start;
     }
 
     .facts-screen__gallery img {
       position: relative;
       display: block;
       z-index: 1;
-      width: 72px;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      transform: scale(1);
-      transform-origin: center center;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
+      width: 100%;
+      height: auto;
+      transform-origin: center;
+      transition: transform 0.65s cubic-bezier(0.42, 0, 0.2, 1);
     }
 
-    .facts-screen__gallery img:hover {
+    .facts-screen__photo {
+      transition: opacity 0.4s ease, z-index 0s 0.65s;
+    }
+    .facts-screen__photo:hover {
       z-index: 20;
-      transform: scale(4.4146);
+      transition-delay: 0s;
+    }
+    @media (hover: hover) and (min-width: 768px) {
+      .facts-screen__gallery:has(img:hover) .facts-screen__photo:not(:has(img:hover)) {
+        opacity: 0.5;
+      }
+    }
+    .facts-screen__gallery img:hover { transform: scale(4.4146); }
+    .facts-screen__photo:nth-child(6n + 1) img { transform-origin: left center; }
+    .facts-screen__photo:nth-child(6n) img { transform-origin: right center; }
+
+    .facts-screen__photo figcaption {
+      position: absolute;
+      top: calc(100% + 20px);
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: var(--text);
+      font-family: var(--font-primary-family);
+      font-size: 9px;
+      font-weight: 400;
+      line-height: 6px;
+      letter-spacing: 0.06em;
     }
 
-    .facts-screen__gallery img:nth-child(7n + 1) {
-      transform-origin: left center;
-    }
-
-    .facts-screen__gallery img:nth-child(7n + 1):hover {
-      transform: translateX(-40px) scale(4.4146);
-    }
-
-    .facts-screen__gallery img:nth-child(7n) {
-      transform-origin: right center;
-    }
-
-    .facts-screen__gallery img:nth-child(7n):hover {
-      transform: translateX(40px) scale(4.4146);
+    @media (prefers-reduced-motion: reduce) {
+      .facts-screen__gallery img,
+      .facts-screen__photo { transition: none; }
     }
 
     .facts-screen__gallery-indicator { display: none; }
 
     @media (min-width: 1000px) {
       .facts-screen {
-        --post-gallery-top: 1140px;
-        --post-gallery-padding: 160px;
-        --post-gallery-image-width: 80px;
-        --post-gallery-image-height: 60px;
-        --post-gallery-indicator-gap: 20px;
-        min-height: 1510px;
-        overflow-x: clip;
+        min-height: calc(1300px + 252px + 3 * max(32px, (100vw - 2 * var(--page-padding) - 35vw) * 0.152777778) + 100px);
       }
-
-      .facts-screen__gallery {
-        top: var(--post-gallery-top);
-        right: 36px;
-        grid-template-columns: none;
-        grid-template-rows: auto;
-        grid-auto-flow: column;
-        grid-auto-columns: var(--post-gallery-image-width);
-        justify-content: start;
-        column-gap: calc((100% - 504px) / 6);
-        padding-block: var(--post-gallery-padding);
-        overflow-x: auto;
-        overflow-y: hidden;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-      }
-
-      .facts-screen__gallery::-webkit-scrollbar {
-        display: none;
-      }
-
-      .facts-screen__gallery img {
-        width: var(--post-gallery-image-width);
-        height: var(--post-gallery-image-height);
-      }
-
-      .facts-screen__gallery-indicator {
-        display: block;
-        position: absolute;
-        top: calc(var(--post-gallery-top) + var(--post-gallery-padding) + var(--post-gallery-image-height) + var(--post-gallery-indicator-gap));
-        right: 36px;
-        left: 36px;
-        height: 2px;
-        border-radius: 999px;
-        background: #d9d9d9;
-        cursor: grab;
-        touch-action: none;
-      }
-
-      .facts-screen__gallery-indicator:active { cursor: grabbing; }
-
-      .facts-screen__gallery-indicator:focus-visible {
-        outline: 1px solid #8e8e8e;
-        outline-offset: 5px;
-      }
-
-      .facts-screen__gallery-indicator::before {
-        content: "";
-        position: absolute;
-        inset: -9px 0;
-      }
-
-      .facts-screen__gallery-indicator-thumb {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        border-radius: inherit;
-        background: #8e8e8e;
-      }
-
-      .facts-screen__gallery img:nth-child(n) {
-        display: block;
-      }
-
-      .facts-screen__gallery img:nth-child(7n + 1):hover,
-      .facts-screen__gallery img:nth-child(7n):hover {
-        transform: scale(4.4146);
-      }
-    }
-
-    @media (min-width: 1001px) {
-      .facts-screen { min-height: 1622px; }
-
-      .facts-screen__gallery {
-        grid-template-columns: repeat(14, var(--post-gallery-image-width));
-        grid-template-rows: repeat(2, var(--post-gallery-image-height));
-        grid-auto-flow: row;
-        row-gap: 52px;
-      }
-
-      .facts-screen__gallery-indicator { display: none; }
     }
 
     .contacts-screen {
@@ -1926,46 +1860,19 @@
 
       .facts-screen__fact--three {
         max-width: 900px;
+        margin-bottom: 0;
       }
 
       .facts-screen__gallery {
         position: relative;
         inset: auto;
-        margin-top: 32px;
+        margin-top: 76px;
       }
     }
 
     @media (max-width: 699px) {
       .facts-screen__gallery {
-        grid-template-columns: repeat(6, calc(13.3333% - 8px));
-        justify-content: space-between;
-        column-gap: 0;
-        row-gap: calc(4vw + 8px);
-      }
-
-      .facts-screen__gallery img:nth-child(4),
-      .facts-screen__gallery img:nth-child(14),
-      .facts-screen__gallery img:nth-child(20),
-      .facts-screen__gallery img:nth-child(25) {
-        display: none;
-      }
-
-      .facts-screen__gallery img {
-        width: 100%;
-      }
-
-      .facts-screen__gallery img:nth-child(13) {
-        transform-origin: right center;
-      }
-
-      .facts-screen__gallery img:nth-child(13):hover {
-        transform: translateX(40px) scale(4.4146);
-      }
-    }
-
-    @media (min-width: 700px) and (max-width: 999px) {
-      .facts-screen__gallery {
-        row-gap: 4.7857vw;
+        margin-bottom: 26px;
       }
     }
 
@@ -2491,53 +2398,49 @@
         <span class="facts-screen__marker facts-screen__marker--portrait" style="--portrait-x:10.49%;--portrait-y:62.54%">6</span>
       </div>
       <article class="facts-screen__fact facts-screen__fact--one">
-        <span>факт (1 — 3)</span>
-        <h2>окончила мгту им. баумана</h2>
-        <p>изучала теоретическую и&nbsp;прикладную оптику, электронику, прикладную механику, цифровую обработку сигналов и&nbsp;проектирование оптических приборов.</p>
+        <span>Факт (1 — 3)</span>
+        <h2>Окончила МГТУ им. Баумана</h2>
+        <p>Изучала теоретическую и&nbsp;прикладную оптику, электронику, прикладную механику, цифровую обработку сигналов и&nbsp;проектирование оптических приборов.</p>
         <img class="facts-screen__baumanka" src="assets/images/baumanka-notes.png" alt="Заметки по инженерному проекту">
       </article>
       <article class="facts-screen__fact facts-screen__fact--two">
-        <span>факт (2 — 3)</span>
-        <h2>веду художественную практику</h2>
+        <span>Факт (2 — 3)</span>
+        <h2>Веду художественную практику</h2>
         <p>Веду долгосрочные персональные документальные фотопроекты.</p>
-        <p>финалист PORTRAITS – Hellerau Photography Award, финалист конкурса журнала «Отпечаток»</p>
-        <p>коллективная выставка финалистов PORTRAITS – Hellerau Photography Award в&nbsp;Дрездене, коллективная выставка «Фотокнига: документ, история, объект» в&nbsp;PENNLAB Gallery</p>
-        <p>исследовательская программа Музея современного искусства «Гараж»</p>
+        <p>Финалист PORTRAITS – Hellerau Photography Award, финалист конкурса журнала «Отпечаток»</p>
+        <p>Коллективная выставка финалистов PORTRAITS – Hellerau Photography Award в&nbsp;Дрездене, коллективная выставка «Фотокнига: документ, история, объект» в&nbsp;PENNLAB Gallery</p>
+        <p>Исследовательская программа Музея современного искусства «Гараж»</p>
       </article>
       <article class="facts-screen__fact facts-screen__fact--three">
-        <span>факт (3 — 3)</span>
-        <h2>сняла проект про почту россии</h2>
-        <p>я&nbsp;проехала более 6000 км по россии, сняла 150+ почтовых отделений.<br>проект попал в шорт-лист журнала «Отпечаток» и&nbsp;опубликован на ресурсе <a href="https://colta.ru/galleries/specials/29544-fotoproekt-katya-muha-otdeleniya#ad-image-0" target="_blank" rel="noopener noreferrer">colta</a>.</p>
+        <span>Факт (3 — 3)</span>
+        <h2>Сняла проект про Почту России</h2>
+        <p>Я&nbsp;проехала более 6000 км по России, сняла 150+ почтовых отделений.<br>Проект попал в шорт-лист журнала «Отпечаток» и&nbsp;опубликован на ресурсе <a href="https://colta.ru/galleries/specials/29544-fotoproekt-katya-muha-otdeleniya#ad-image-0" target="_blank" rel="noopener noreferrer">colta</a>.</p>
       </article>
       <div class="facts-screen__gallery" id="post-office-gallery" aria-label="Фотографии проекта о почте России">
-        <img src="assets/images/post-offices/post-office-12.jpg" srcset="assets/images/post-offices/320%20px/post-office-12-320.JPG 320w, assets/images/post-offices/640%20px/post-office-12-640.JPG 640w, assets/images/post-offices/post-office-12.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-06.jpg" srcset="assets/images/post-offices/320%20px/post-office-06-320.JPG 320w, assets/images/post-offices/640%20px/post-office-06-640.JPG 640w, assets/images/post-offices/post-office-06.jpg 2002w" sizes="(max-width: 767px) 72px, 2002px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-07.jpg" srcset="assets/images/post-offices/320%20px/post-office-07-320.JPG 320w, assets/images/post-offices/640%20px/post-office-07-640.JPG 640w, assets/images/post-offices/post-office-07.jpg 2002w" sizes="(max-width: 767px) 72px, 2002px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-13.jpg" srcset="assets/images/post-offices/320%20px/post-office-13-320.JPG 320w, assets/images/post-offices/640%20px/post-office-13-640.JPG 640w, assets/images/post-offices/post-office-13.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-05.jpg" srcset="assets/images/post-offices/320%20px/post-office-05-320.JPG 320w, assets/images/post-offices/640%20px/post-office-05-640.JPG 640w, assets/images/post-offices/post-office-05.jpg 2002w" sizes="(max-width: 767px) 72px, 2002px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-11.jpg" srcset="assets/images/post-offices/320%20px/post-office-11-320.JPG 320w, assets/images/post-offices/640%20px/post-office-11-640.JPG 640w, assets/images/post-offices/post-office-11.jpg 995w" sizes="(max-width: 767px) 72px, 995px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-10.jpg" srcset="assets/images/post-offices/320%20px/post-office-10-320.JPG 320w, assets/images/post-offices/640%20px/post-office-10-640.JPG 640w, assets/images/post-offices/post-office-10.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-01.jpg" srcset="assets/images/post-offices/320%20px/post-office-01-320.JPG 320w, assets/images/post-offices/640%20px/post-office-01-640.JPG 640w, assets/images/post-offices/post-office-01.jpg 2002w" sizes="(max-width: 767px) 72px, 2002px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-02.jpg" srcset="assets/images/post-offices/320%20px/post-office-02-320.JPG 320w, assets/images/post-offices/640%20px/post-office-02-640.JPG 640w, assets/images/post-offices/post-office-02.jpg 2002w" sizes="(max-width: 767px) 72px, 2002px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-03.jpg" srcset="assets/images/post-offices/320%20px/post-office-03-320.JPG 320w, assets/images/post-offices/640%20px/post-office-03-640.JPG 640w, assets/images/post-offices/post-office-03.jpg 2002w" sizes="(max-width: 767px) 72px, 2002px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-04.jpg" srcset="assets/images/post-offices/320%20px/post-office-04-320.JPG 320w, assets/images/post-offices/640%20px/post-office-04-640.JPG 640w, assets/images/post-offices/post-office-04.jpg 2002w" sizes="(max-width: 767px) 72px, 2002px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-08.jpg" srcset="assets/images/post-offices/320%20px/post-office-08-320.JPG 320w, assets/images/post-offices/640%20px/post-office-08-640.JPG 640w, assets/images/post-offices/post-office-08.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-09.jpg" srcset="assets/images/post-offices/320%20px/post-office-09-320.JPG 320w, assets/images/post-offices/640%20px/post-office-09-640.JPG 640w, assets/images/post-offices/post-office-09.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-14.jpg" srcset="assets/images/post-offices/320%20px/post-office-14-320.JPG 320w, assets/images/post-offices/640%20px/post-office-14-640.JPG 640w, assets/images/post-offices/post-office-14.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-15.jpg" srcset="assets/images/post-offices/320%20px/post-office-15-320.JPG 320w, assets/images/post-offices/640%20px/post-office-15-640.JPG 640w, assets/images/post-offices/post-office-15.jpg 1988w" sizes="(max-width: 767px) 72px, 1988px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-16.jpg" srcset="assets/images/post-offices/320%20px/post-office-16-320.JPG 320w, assets/images/post-offices/640%20px/post-office-16-640.JPG 640w, assets/images/post-offices/post-office-16.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-17.jpg" srcset="assets/images/post-offices/320%20px/post-office-17-320.JPG 320w, assets/images/post-offices/640%20px/post-office-17-640.JPG 640w, assets/images/post-offices/post-office-17.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-18.jpg" srcset="assets/images/post-offices/320%20px/post-office-18-320.JPG 320w, assets/images/post-offices/640%20px/post-office-18-640.JPG 640w, assets/images/post-offices/post-office-18.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-19.jpg" srcset="assets/images/post-offices/320%20px/post-office-19-320.JPG 320w, assets/images/post-offices/640%20px/post-office-19-640.JPG 640w, assets/images/post-offices/post-office-19.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-20.jpg" srcset="assets/images/post-offices/320%20px/post-office-20-320.JPG 320w, assets/images/post-offices/640%20px/post-office-20-640.JPG 640w, assets/images/post-offices/post-office-20.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-21.jpg" srcset="assets/images/post-offices/320%20px/post-office-21-320.JPG 320w, assets/images/post-offices/640%20px/post-office-21-640.JPG 640w, assets/images/post-offices/post-office-21.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-22.jpg" srcset="assets/images/post-offices/320%20px/post-office-22-320.JPG 320w, assets/images/post-offices/640%20px/post-office-22-640.JPG 640w, assets/images/post-offices/post-office-22.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-23.jpg" srcset="assets/images/post-offices/320%20px/post-office-23-320.JPG 320w, assets/images/post-offices/640%20px/post-office-23-640.JPG 640w, assets/images/post-offices/post-office-23.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-24.jpg" srcset="assets/images/post-offices/320%20px/post-office-24-320.JPG 320w, assets/images/post-offices/640%20px/post-office-24-640.JPG 640w, assets/images/post-offices/post-office-24.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-25.jpg" srcset="assets/images/post-offices/320%20px/post-office-25-320.JPG 320w, assets/images/post-offices/640%20px/post-office-25-640.JPG 640w, assets/images/post-offices/post-office-25.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-26.jpg" srcset="assets/images/post-offices/320%20px/post-office-26-320.JPG 320w, assets/images/post-offices/640%20px/post-office-26-640.JPG 640w, assets/images/post-offices/post-office-26.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-27.jpg" srcset="assets/images/post-offices/320%20px/post-office-27-320.JPG 320w, assets/images/post-offices/640%20px/post-office-27-640.JPG 640w, assets/images/post-offices/post-office-27.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
-        <img src="assets/images/post-offices/post-office-28.jpg" srcset="assets/images/post-offices/320%20px/post-office-28-320.JPG 320w, assets/images/post-offices/640%20px/post-office-28-640.JPG 640w, assets/images/post-offices/post-office-28.jpg 1990w" sizes="(max-width: 767px) 72px, 1990px" loading="lazy" decoding="async" alt="">
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-12.jpg" srcset="assets/images/post-offices/post-office-12.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>01</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-06.jpg" srcset="assets/images/post-offices/post-office-06.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>02</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-07.jpg" srcset="assets/images/post-offices/post-office-07.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>03</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-05.jpg" srcset="assets/images/post-offices/post-office-05.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>04</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-11.jpg" srcset="assets/images/post-offices/post-office-11.jpg 995w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>05</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-10.jpg" srcset="assets/images/post-offices/post-office-10.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>06</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-01.jpg" srcset="assets/images/post-offices/post-office-01.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>07</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-02.jpg" srcset="assets/images/post-offices/post-office-02.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>08</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-03.jpg" srcset="assets/images/post-offices/post-office-03.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>09</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-04.jpg" srcset="assets/images/post-offices/post-office-04.jpg 2002w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>10</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-08.jpg" srcset="assets/images/post-offices/post-office-08.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>11</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-09.jpg" srcset="assets/images/post-offices/post-office-09.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>12</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-15.jpg" srcset="assets/images/post-offices/post-office-15.jpg 1988w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>13</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-16.jpg" srcset="assets/images/post-offices/post-office-16.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>14</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-17.jpg" srcset="assets/images/post-offices/post-office-17.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>15</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-18.jpg" srcset="assets/images/post-offices/post-office-18.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>16</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-19.jpg" srcset="assets/images/post-offices/post-office-19.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>17</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-21.jpg" srcset="assets/images/post-offices/post-office-21.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>18</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-22.jpg" srcset="assets/images/post-offices/post-office-22.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>19</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-23.jpg" srcset="assets/images/post-offices/post-office-23.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>20</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-24.jpg" srcset="assets/images/post-offices/post-office-24.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>21</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-26.jpg" srcset="assets/images/post-offices/post-office-26.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>22</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-27.jpg" srcset="assets/images/post-offices/post-office-27.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>23</figcaption></figure>
+        <figure class="facts-screen__photo"><img src="assets/images/post-offices/post-office-28.jpg" srcset="assets/images/post-offices/post-office-28.jpg 1990w" sizes="25.7518333333vw" loading="lazy" decoding="async" alt=""><figcaption>24</figcaption></figure>
       </div>
       <div class="facts-screen__gallery-indicator" role="scrollbar" aria-label="Прокрутка фотографий" aria-controls="post-office-gallery" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
         <span class="facts-screen__gallery-indicator-thumb"></span>
@@ -3741,6 +3644,24 @@
     });
     const postOfficePhotos = [...document.querySelectorAll(".facts-screen__gallery img")];
     const postOfficeGallery = document.querySelector(".facts-screen__gallery");
+    const postOfficeFact = document.querySelector(".facts-screen__fact--three");
+    const factsSection = document.querySelector(".facts-screen");
+    const positionPostOfficeGallery = () => {
+      if (window.innerWidth < 1000) {
+        postOfficeGallery.style.removeProperty("top");
+        factsSection.style.removeProperty("min-height");
+        return;
+      }
+      const top = postOfficeFact.offsetTop + postOfficeFact.offsetHeight + 76;
+      postOfficeGallery.style.top = `${top}px`;
+      factsSection.style.minHeight = `${top + postOfficeGallery.offsetHeight + 100}px`;
+    };
+    const postOfficeLayoutObserver = new ResizeObserver(positionPostOfficeGallery);
+    postOfficeLayoutObserver.observe(postOfficeFact);
+    postOfficeLayoutObserver.observe(postOfficeGallery);
+    window.addEventListener("resize", positionPostOfficeGallery, { passive: true });
+    document.fonts.ready.then(positionPostOfficeGallery);
+    positionPostOfficeGallery();
     const postOfficeScrollIndicator = document.querySelector(".facts-screen__gallery-indicator");
     const postOfficeScrollThumb = document.querySelector(".facts-screen__gallery-indicator-thumb");
     const updatePostOfficeScrollIndicator = () => {
