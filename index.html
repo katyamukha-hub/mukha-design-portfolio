@@ -148,12 +148,13 @@
       background: currentColor;
       content: "";
       clip-path: inset(0 100% 0 0);
-      transition: clip-path 220ms ease;
+      transition: clip-path 260ms cubic-bezier(0.4, 0, 0.6, 1);
     }
 
     .hero__top-links a:hover::after,
     .hero__top-links a:focus-visible::after {
       clip-path: inset(0);
+      animation: footer-underline-reveal 580ms linear;
     }
 
     .hero__top-links a[href*="t.me"]::after {
@@ -1299,13 +1300,28 @@
       background: currentColor;
       content: "";
       clip-path: inset(0 100% 0 0);
-      transition: clip-path 220ms ease;
+      transition: clip-path 260ms cubic-bezier(0.4, 0, 0.6, 1);
       pointer-events: none;
     }
 
     .contacts-screen__links a:hover::after,
     .contacts-screen__links a:focus-visible::after {
       clip-path: inset(0);
+      animation: footer-underline-reveal 580ms linear;
+    }
+
+    @keyframes footer-underline-reveal {
+      0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4); }
+      20% { clip-path: inset(0 92% 0 0); animation-timing-function: cubic-bezier(0.15, 0.7, 0.25, 1); }
+      78% { clip-path: inset(0 2% 0 0); animation-timing-function: ease-out; }
+      100% { clip-path: inset(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__top-links a::after,
+      .contacts-screen__links a::after { transition: none; }
+      .hero__top-links a:is(:hover, :focus-visible)::after,
+      .contacts-screen__links a:is(:hover, :focus-visible)::after { animation: none; }
     }
 
     .contacts-screen__links a[href*="t.me"]::after {
@@ -2259,7 +2275,7 @@
 
   </style>
   <link rel="stylesheet" href="mobile-navigation.css" />
-  <link rel="stylesheet" href="email-toast.css?v=shine-6" />
+  <link rel="stylesheet" href="email-toast.css?v=shine-10" />
   <script src="email-toast.js" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css" />
   <script src="mobile-navigation.js" defer></script>
