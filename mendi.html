@@ -2160,6 +2160,7 @@
   <script src="mobile-navigation.js" defer></script>
   <script src="case-chrome.js?v=2" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css" />
+  <link rel="stylesheet" href="mendi-transition.css?v=1">
 </head>
 <body>
   <main class="page">
@@ -2207,7 +2208,7 @@
                   Mendi — iOS-приложение, которое помогает соблюдать график приёма лекарств: позволяет гибко добавить лекарство, вовремя напоминает о&nbsp;времени и&nbsp;дозировке, а&nbsp;также хранит данные по&nbsp;прошедшим курсам лечения.
                 </p>
               </div>
-              <div class="case-hero__media">
+              <div class="case-hero__media" data-mendi-destination>
                 <img class="case-hero__image" src="assets/images/mendi/mendi-case-hero.png" alt="Интерфейс приложения Mendi" decoding="async" fetchpriority="high" />
               </div>
             </div>
@@ -2546,7 +2547,7 @@
     <footer id="screen-contacts" class="contacts-section portfolio-footer case-page-footer" data-case-footer aria-label="Контакты"></footer>
   </main>
 
-  <script>
+  <script data-mendi-init>
     const caseNav = document.querySelector('.case-nav');
     const caseSectionNav = document.querySelector('.case-section-nav');
     const caseSectionLinks = caseSectionNav ? Array.from(caseSectionNav.querySelectorAll('.case-section-nav__link')) : [];

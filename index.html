@@ -801,7 +801,8 @@
       visibility: hidden;
     }
 
-    .hero__status {
+    .hero__status,
+    .contacts-screen__status {
       position: absolute;
       right: var(--page-padding);
       bottom: 16px;
@@ -2264,7 +2265,8 @@
     }
 
     @media (max-width: 767px) {
-      .hero__status {
+      .hero__status,
+      .contacts-screen__status {
         font-family: var(--font-primary-family);
         font-size: var(--font-body-size);
         font-weight: var(--font-primary-weight);
@@ -2425,7 +2427,7 @@
         <div class="case-screen__rule" aria-hidden="true"></div>
       </div>
 
-      <div class="case-screen__content">
+      <a class="case-screen__content case-screen__cover-link" href="mendi.html" data-mendi-link aria-label="Смотреть кейс Mendi">
         <figure class="case-screen__visual" data-media-skeleton>
           <img src="assets/images/mendi/mendi-case-hero.png" width="1901" height="1290" loading="lazy" decoding="async" alt="Интерфейс приложения Mendi">
         </figure>
@@ -2434,7 +2436,7 @@
           <p class="case-screen__caption">Product Designer, iOS, core flows</p>
           <p class="case-screen__count">24/25</p>
         </footer>
-      </div>
+      </a>
     </section>
 
     <section class="case-screen" id="case-friends" aria-labelledby="friends-title">
@@ -2533,6 +2535,7 @@
           <a href="https://www.instagram.com/katya.mukha/" target="_blank" rel="noreferrer" data-underline="inst">inst</a>
         </nav>
       </div>
+      <div class="contacts-screen__status">Let's design!</div>
     </section>
   </main>
   <script>
@@ -3998,8 +4001,7 @@
     });
 
     const casePages = {
-      "case-skillshare": "https://mukha.design/skillshare",
-      "case-mendi": "https://mukha.design/mendi"
+      "case-skillshare": "https://mukha.design/skillshare"
     };
 
     caseScreens.forEach((caseScreen) => {
@@ -4041,5 +4043,6 @@
 
   </script>
   <script src="avalike-transition.js?v=4"></script>
+  <script src="mendi-transition.js?v=1"></script>
 </body>
 </html>
