@@ -9,7 +9,7 @@
     --mobile-chrome-spacing: -.03em;
     --mobile-chrome-link-gap: calc(26px * 1.2142857);
     --mobile-chrome-action-gap: calc(26px * 1.6071429);
-    --mobile-chrome-gutter: 36px;
+    --mobile-chrome-gutter: var(--page-padding, 36px);
     --mobile-chrome-x-height: calc((100vw - 2 * var(--mobile-chrome-gutter)) * 28.514 / 646);
   }
 
@@ -111,7 +111,7 @@
   :root { --mobile-chrome-action-gap: calc(26px * .9782609); }
 }
 @media (max-width: 700px) {
-  :root { --mobile-chrome-gutter: 20px; }
+  :root { --mobile-chrome-gutter: var(--page-padding, 20px); }
   body > main.page > .portfolio-footer { padding: 20px; }
   body > main.page > .portfolio-footer .portfolio-footer__email { font-size: 22px; }
   body > main.page > .portfolio-header .portfolio-header__arrow { margin-right: 5.27px; }

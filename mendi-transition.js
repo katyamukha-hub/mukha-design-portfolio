@@ -36,7 +36,7 @@
     const init = document.createElement('script');
     init.textContent = '(() => {\n' + source.textContent + '\n})();';
     document.body.append(init);
-    await Promise.all(['case-shared.js', 'case-chrome.js?v=2'].map(src => new Promise((resolve, reject) => {
+    await Promise.all(['case-shared.js', 'case-chrome.js?v=footer-3'].map(src => new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = src;
       script.onload = resolve;

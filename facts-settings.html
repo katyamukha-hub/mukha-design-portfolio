@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Настройки фактов — Katya Mukha</title>
+  <link rel="stylesheet" href="facts-settings.css">
+  <script src="facts-settings.js" defer></script>
+</head>
+<body>
+  <aside class="settings">
+    <header><span class="eyebrow">ПОРТФОЛИО / НАСТРОЙКИ</span><h1>Факты обо мне</h1><p>Изменения видны только здесь. Главная остаётся без панели.</p></header>
+    <section class="scope"><label for="scope">Настраивать</label><select id="scope"><option value="all">Все три факта</option><option value="one">1 — Образование</option><option value="two">2 — Художественная практика</option><option value="three">3 — Почта России</option></select></section>
+    <div id="controls"></div>
+    <footer class="actions"><button id="export" type="button">Скачать настройки</button><button id="reset" type="button" class="secondary">Сбросить всё</button><p id="status" role="status">Настройки сохраняются в этом браузере.</p></footer>
+  </aside>
+  <main class="workspace">
+    <header class="toolbar"><div><strong>Предпросмотр</strong><span id="viewport-label">1440 × 900</span><span id="zoom-label"></span></div><nav aria-label="Перейти к факту"><button data-jump="one">1</button><button data-jump="two">2</button><button data-jump="three">3</button><button data-jump="gallery">Фото</button></nav></header>
+    <div class="viewport-tools"><label>Ширина экрана <input id="viewport-width" type="range" min="360" max="2560" step="10" value="1440"><output id="width-value">1440 px</output></label><label>Высота <input id="viewport-height" type="range" min="600" max="1440" step="10" value="900"><output id="height-value">900 px</output></label></div>
+    <div class="stage" id="stage"><div id="preview-shell"><iframe id="preview" src="index.html?from=case&amp;facts-preview=1" title="Главная страница: предпросмотр фактов"></iframe></div></div>
+    <p class="workspace-note">Внутри — настоящая страница с выбранной шириной экрана. Масштаб предпросмотра меняет только отображение, не вёрстку. Прокручивай страницу прямо внутри рамки.</p>
+  </main>
+</body>
+</html>

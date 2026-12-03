@@ -33,6 +33,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <style>
     @font-face {
+      font-family: "CoFo Drifter VF Trial";
+      src: url("assets/fonts/CoFoDrifter-VF-Trial.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
       font-family: "CoFo Sans Trial";
       src: url("assets/fonts/CoFoSans-Light-Trial.otf") format("opentype");
       font-weight: 300;
@@ -67,7 +75,7 @@
     :root {
       --background: #f8f8f7;
       --text: #424242;
-      --page-padding: 36px;
+      --page-padding: 32px;
       --grid-gutter: 20px;
       --font-primary-family: "CoFo Sans Trial", Arial, sans-serif;
       --font-primary-weight: 300;
@@ -75,7 +83,7 @@
       --font-body-size: 18px;
       --font-body-line-height: 24px;
       --font-primary-line-height: 26px;
-      --font-primary-letter-spacing: -0.03em;
+      --font-primary-letter-spacing: 0;
       --font-caption-family: var(--font-primary-family);
       --font-caption-size: 14px;
       --font-caption-weight: 400;
@@ -321,7 +329,7 @@
     .hero__intro {
       position: absolute;
       top: calc(100svh * 258 / 700);
-      left: 237px;
+      left: calc(var(--page-padding) + 201px);
       width: max-content;
       font-family: "CoFo Sans Trial", Arial, sans-serif;
       font-size: var(--hero-intro-size);
@@ -353,7 +361,7 @@
     .hero__mukha {
       position: absolute;
       top: calc(100svh * 149 / 700);
-      left: 104px;
+      left: calc(var(--page-padding) + 68px);
       display: block;
       width: 130.4px;
       height: 150.4px;
@@ -887,7 +895,7 @@
     .facts-screen {
       position: relative;
       min-height: 1984px;
-      padding: 52px 36px;
+      padding: 52px var(--page-padding);
       overflow: visible;
     }
 
@@ -901,7 +909,7 @@
       position: absolute;
       z-index: 2;
       top: calc(52px + var(--case-heading-height) + var(--marker-y));
-      left: calc(36px + var(--marker-x));
+      left: calc(var(--page-padding) + var(--marker-x));
       font-family: var(--font-primary-family);
       font-size: 14px;
       font-weight: 400;
@@ -953,7 +961,7 @@
     .facts-screen__portrait {
       position: absolute;
       top: calc(52px + var(--case-heading-height) + 47px);
-      left: calc(36px + 39.8611vw);
+      left: calc(var(--page-padding) + 39.8611vw);
       width: 162px;
       height: auto;
       transform: none;
@@ -977,8 +985,9 @@
     /* Second-level fact headings retain their own 32px / 38px type scale. */
     .facts-screen__fact h2 {
       display: block;
+      font-family: "CoFo Drifter VF Trial", var(--font-primary-family);
       margin: 10px 0 24px;
-      font-size: 34px;
+      font-size: 28px;
       font-weight: 400;
       line-height: 38px;
     }
@@ -999,20 +1008,15 @@
 
     .facts-screen__fact--one h2 {
       margin: 4px 0 0;
-      font-family: "CoFo Sans Trial", Arial, sans-serif;
-      font-size: 32px;
-      font-weight: 300;
+      font-family: "CoFo Drifter VF Trial", var(--font-primary-family);
+      font-size: 28px;
+      font-weight: 400;
       line-height: 38px;
       letter-spacing: -0.04em;
     }
 
     .facts-screen__fact--one p {
       margin-top: 20px;
-      font-family: "CoFo Sans Trial", Arial, sans-serif;
-      font-size: 19.6px;
-      font-weight: 300;
-      line-height: 23.4px;
-      letter-spacing: -0.03em;
     }
 
     .facts-screen__baumanka {
@@ -1034,43 +1038,38 @@
 
     .facts-screen__fact--two h2 {
       margin: 4px 0 0;
-      font-family: "CoFo Sans Trial", Arial, sans-serif;
-      font-size: 32px;
-      font-weight: 300;
+      font-family: "CoFo Drifter VF Trial", var(--font-primary-family);
+      font-size: 28px;
+      font-weight: 400;
       line-height: 38px;
       letter-spacing: -0.04em;
     }
 
     .facts-screen__fact--two p {
       margin: 20px 0 0;
-      font-family: "CoFo Sans Trial", Arial, sans-serif;
-      font-size: 19.6px;
-      font-weight: 300;
-      line-height: 23.4px;
-      letter-spacing: -0.03em;
     }
 
     .facts-screen__fact--one {
       top: 430px;
-      left: 36px;
+      left: var(--page-padding);
     }
 
     .facts-screen__fact--two {
       top: 576px;
-      left: 51%;
+      left: calc(50% + var(--grid-gutter) / 2);
     }
 
     .facts-screen__fact--three {
       top: 1050px;
-      left: 36px;
+      left: var(--page-padding);
       max-width: 900px;
     }
 
     .facts-screen__fact--three h2 {
       display: block;
       margin: 4px 0 20px;
-      font-size: 32px;
-      font-weight: 300;
+      font-size: 28px;
+      font-weight: 400;
       line-height: 38px;
       letter-spacing: -0.04em;
     }
@@ -1085,9 +1084,6 @@
     .facts-screen__fact--three p {
       max-width: none;
       margin: 0;
-      font-size: 19.6px;
-      line-height: 23.4px;
-      letter-spacing: -0.03em;
     }
 
     .facts-screen__fact--three a {
@@ -1097,6 +1093,9 @@
 
     .facts-screen__fact p {
       font-family: var(--font-primary-family) !important;
+      font-style: normal !important;
+      font-synthesis: none;
+      font-variation-settings: normal;
       font-size: var(--font-body-size) !important;
       font-weight: var(--font-primary-weight) !important;
       line-height: var(--font-body-line-height) !important;
@@ -1106,7 +1105,7 @@
     .facts-screen__gallery {
       --photo-width: 5.8333333333vw;
       /* 132px at 1440px; scale with the horizontal space between photos. */
-      --photo-row-gap: max(32px, calc((100vw - 2 * var(--page-padding) - 35vw) * 0.152777778));
+      --photo-row-gap: max(32px, calc((100vw - 2 * var(--page-padding) - 35vw) * 0.1513761468));
       position: absolute;
       top: 1300px;
       right: var(--page-padding);
@@ -1222,7 +1221,7 @@
 
     @media (min-width: 1000px) {
       .facts-screen {
-        min-height: calc(1300px + 252px + 3 * max(32px, (100vw - 2 * var(--page-padding) - 35vw) * 0.152777778) + 100px);
+        min-height: calc(1300px + 252px + 3 * max(32px, (100vw - 2 * var(--page-padding) - 35vw) * 0.1513761468) + 100px);
       }
     }
 
@@ -1231,7 +1230,7 @@
       display: flex;
       align-items: center;
       min-height: 50svh;
-      padding: 52px 36px;
+      padding: 52px var(--page-padding);
       overflow: hidden;
     }
 
@@ -1565,7 +1564,7 @@
 
     @media (max-width: 700px) {
       :root {
-        --page-padding: 20px;
+        --page-padding: 16px;
         --grid-gutter: 12px;
       }
 
@@ -1632,7 +1631,7 @@
         height: auto;
         min-height: 100svh;
         overflow: visible;
-        padding: 10px 20px;
+        padding: 10px var(--page-padding);
       }
 
       .case-screen:not(#case-friends) {
@@ -1758,7 +1757,7 @@
       .facts-screen__fact--one h2,
       .facts-screen__fact--two h2,
       .facts-screen__fact--three h2 {
-        font-size: 32px;
+        font-size: 28px;
         line-height: 38px;
       }
 
@@ -1769,7 +1768,7 @@
 
       .contacts-screen {
         min-height: 50svh;
-        padding: 20px;
+        padding: 20px var(--page-padding);
       }
 
       .contacts-screen__email {
@@ -1892,7 +1891,7 @@
 
       .hero__intro {
         top: calc(100svh * 198 / 700);
-        left: 205px;
+        left: calc(var(--page-padding) + 169px);
       }
 
       .hero__mukha {
@@ -2166,7 +2165,7 @@
     /* Text and links share the header's entrance through .hero__intro. */
     .hero__intro .hero__top-links .hero__link-arrow {
       width: var(--arrow-width);
-      margin-right: 6px;
+      margin-right: 8px;
     }
 
     /* Supporting copy and navigation use the requested 18px text scale. */
@@ -2298,11 +2297,21 @@
       }
     }
 
+    .facts-screen__fact > span {
+      font-family: var(--font-primary-family);
+      font-weight: 400;
+    }
+
+    @media (min-width: 1000px) {
+      .hero__intro { margin-top: -4px; }
+      .hero__katya { margin-right: -4px; margin-bottom: -4px; }
+    }
+
   </style>
   <link rel="stylesheet" href="mobile-navigation.css" />
-  <link rel="stylesheet" href="email-toast.css?v=shadow-11" />
-  <script src="email-toast.js?v=return-2" defer></script>
-  <link rel="stylesheet" href="mobile-chrome.css" />
+  <link rel="stylesheet" href="email-toast.css?v=footer-12" />
+  <script src="email-toast.js?v=footer-3" defer></script>
+  <link rel="stylesheet" href="mobile-chrome.css?v=grid32" />
   <script src="mobile-navigation.js" defer></script>
 </head>
 <body>
@@ -2400,7 +2409,7 @@
       <div class="case-screen__info">
         <p class="case-screen__index">(1 — 3)</p>
         <img class="case-screen__logo" id="avalike-title" src="avalike.svg" alt="Avalike">
-        <p class="case-screen__description">платформа для создания,<br> поиска и&nbsp;монетизации<br> AI агентов</p>
+        <p class="case-screen__description">Платформа для создания,<br> поиска и&nbsp;монетизации<br> AI агентов</p>
         <p class="case-screen__result"><strong>Результат:</strong> запустили бета-версию платформы и монетизацию. Переработка сценария создания персонажа сократила время его прохождения на 40% и увеличила долю завершений на 25–30%. После запуска появились первые платящие пользователи.</p>
         <div class="case-screen__rule" aria-hidden="true"></div>
       </div>
@@ -2425,7 +2434,7 @@
       <div class="case-screen__info">
         <p class="case-screen__index">(2 — 3)</p>
         <img class="case-screen__logo" id="skillshare-title" src="Skillshare.svg" alt="Skillshare">
-        <p class="case-screen__description">платформа для обучения<br> и&nbsp;развития творческих<br> навыков</p>
+        <p class="case-screen__description">Платформа для обучения<br> и&nbsp;развития творческих<br> навыков</p>
         <div class="case-screen__rule" aria-hidden="true"></div>
       </div>
 
@@ -2465,7 +2474,7 @@
     <section class="case-screen" id="case-friends" aria-labelledby="friends-title">
       <div class="case-screen__info">
         <img class="case-screen__logo" id="friends-title" src="Friend%20me%20not.svg" alt="дружи со мной нет —">
-        <p class="case-screen__description">постеры для короткого<span> метра</span></p>
+        <p class="case-screen__description">Постеры для короткого<span> метра</span></p>
         <div class="case-screen__rule" aria-hidden="true"></div>
       </div>
 
@@ -2495,7 +2504,7 @@
       </div>
       <article class="facts-screen__fact facts-screen__fact--one">
         <span>факт (1 — 3)</span>
-        <h2>окончила МГТУ им. Баумана</h2>
+        <h2>окончила мгту им. баумана</h2>
         <p>Изучала теоретическую и&nbsp;прикладную оптику, электронику, прикладную механику, цифровую обработку сигналов и&nbsp;проектирование оптических приборов.</p>
         <img class="facts-screen__baumanka" src="assets/images/baumanka-notes.png" alt="Заметки по инженерному проекту" width="348" height="246">
       </article>
@@ -2509,7 +2518,7 @@
       </article>
       <article class="facts-screen__fact facts-screen__fact--three">
         <span>факт (3 — 3)</span>
-        <h2>сняла проект про Почту России</h2>
+        <h2>сняла проект про почту россии</h2>
         <p>Я&nbsp;проехала более 6000 км по России, сняла 150+ почтовых отделений.<br>Проект попал в шорт-лист журнала «Отпечаток» и&nbsp;опубликован на ресурсе <a href="https://colta.ru/galleries/specials/29544-fotoproekt-katya-muha-otdeleniya#ad-image-0" target="_blank" rel="noopener noreferrer">colta</a>.</p>
       </article>
       <div class="facts-screen__gallery" id="post-office-gallery" aria-label="Фотографии проекта о почте России">
@@ -2857,6 +2866,7 @@
     const getCaseMedia = (section) => section.querySelector(".case-screen__visual img, .case-screen__visual video");
     let caseSpacingFrame;
     const updateCaseSpacing = () => {
+      if (homePageSuspended || document.documentElement.classList.contains('is-avalike-returning')) return;
       const casesWithNext = allCaseScreens;
       casesWithNext.forEach((section) => { section.style.minHeight = ""; });
       if (window.innerWidth <= 1100) return;
@@ -2878,7 +2888,7 @@
       });
     };
     const scheduleCaseSpacing = () => {
-      if (homePageEvents.signal.aborted) return;
+      if (homePageEvents.signal.aborted || homePageSuspended || document.documentElement.classList.contains('is-avalike-returning')) return;
       cancelAnimationFrame(caseSpacingFrame);
       caseSpacingFrame = requestAnimationFrame(updateCaseSpacing);
     };
@@ -4075,7 +4085,7 @@
     }, { once: true });
 
   </script>
-  <script src="avalike-transition.js?v=5"></script>
+  <script src="avalike-transition.js?v=6"></script>
   <script src="mendi-transition.js?v=1"></script>
 </body>
 </html>

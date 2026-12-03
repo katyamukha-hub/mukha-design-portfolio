@@ -114,5 +114,23 @@
     });
     element.addEventListener('blur', reset);
   };
-  window.siteEmailCopy = { copy, show, bind };
+  const alignFooterUnderlines = () => {
+    const dpr = window.devicePixelRatio || 1;
+    const height = Math.max(1, Math.round(1.3 * dpr)) / dpr;
+    const links = [...document.querySelectorAll('.contacts-screen__links a, .portfolio-footer__links a')];
+    const bottoms = links.map(link => link.getBoundingClientRect().bottom);
+    links.forEach((link, index) => {
+      link.style.setProperty('--underline-pixel-height', `${height}px`);
+      link.style.setProperty('--underline-pixel-offset', `${bottoms[index] - Math.round(bottoms[index] * dpr) / dpr}px`);
+    });
+  };
+  let underlineFrame;
+  const scheduleUnderlineAlignment = () => {
+    cancelAnimationFrame(underlineFrame);
+    underlineFrame = requestAnimationFrame(alignFooterUnderlines);
+  };
+  window.addEventListener('resize', scheduleUnderlineAlignment, { passive: true });
+  window.addEventListener('scroll', scheduleUnderlineAlignment, { passive: true });
+  document.fonts.ready.then(scheduleUnderlineAlignment);
+  window.siteEmailCopy = { copy, show, bind, alignFooterUnderlines };
 })();

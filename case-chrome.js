@@ -19,7 +19,9 @@
   footer.innerHTML = `
       <div class="portfolio-footer__content">
         <div class="portfolio-footer__email-group">
-          <img class="portfolio-footer__email" src="mail.svg" alt="katya@mukha.design" role="button" tabindex="0" aria-label="Скопировать email katya@mukha.design">
+          <span class="contacts-screen__email-wrap">
+            <img class="portfolio-footer__email contacts-screen__email" src="assets/images/mail-text.svg" alt="katya@mukha.design" role="button" tabindex="0" aria-label="Скопировать email katya@mukha.design">
+          </span>
           <nav class="portfolio-footer__links" aria-label="Контакты">
             <a href="https://www.linkedin.com/in/katya-mukha-598907429/" target="_blank" rel="noreferrer" data-underline="linkedin">linkedin</a>
             <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer" data-underline="telegram">telegram</a>
@@ -28,13 +30,14 @@
           </nav>
         </div>
       </div>
+      <div class="portfolio-footer__status">Let's design!</div>
     `;
   const toggle = header.querySelector('.portfolio-header__toggle');
   window.siteNavigation.bindMenu(header, toggle, '.portfolio-header__nav a');
   const email = footer.querySelector('.portfolio-footer__email');
   const mobile = window.matchMedia('(max-width: 767px)');
   const syncMobileChrome = () => {
-    email.src = mobile.matches ? 'assets/images/mail-text.svg' : 'mail.svg';
+    email.src = 'assets/images/mail-text.svg';
     footer.querySelectorAll('a[href*="t.me"], a[href*="instagram.com"]').forEach(link => {
       if (mobile.matches) { link.removeAttribute('target'); link.removeAttribute('rel'); }
       else { link.target = '_blank'; link.rel = 'noreferrer'; }
@@ -54,4 +57,5 @@
   window.addEventListener('avalike:leaving-case', () => mobile.removeEventListener('change', syncMobileChrome), { once: true });
   syncMobileChrome();
   window.siteEmailCopy.bind(email, { container: footer });
+  window.siteEmailCopy.alignFooterUnderlines();
 })();

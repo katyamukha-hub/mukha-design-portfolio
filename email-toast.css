@@ -140,7 +140,8 @@
   .contacts-screen__email-wrap::after { display: block; }
 }
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .contacts-screen.is-email-hover .contacts-screen__email-wrap::after {
+  .contacts-screen.is-email-hover .contacts-screen__email-wrap::after,
+  .portfolio-footer.is-email-hover .contacts-screen__email-wrap::after {
     background-color: transparent;
     background-image: var(--email-shine-gradient);
     animation: footer-email-shine 5400ms linear infinite;
@@ -150,4 +151,62 @@
 @keyframes footer-email-shine {
   0% { background-position: 100% 0; }
   100% { background-position: 0% 0; }
+}
+
+/* All page footers use the home page's link treatment. */
+body .portfolio-footer__links {
+  color: #424242;
+  gap: calc(var(--font-primary-line-height) * 1.2142857);
+  margin-top: calc(var(--font-primary-line-height) * 1.2142857);
+}
+
+body :is(.contacts-screen__links, .portfolio-footer__links) a::after {
+  bottom: var(--underline-pixel-offset, 0px);
+  height: var(--underline-pixel-height, 1.3px);
+  background: currentColor;
+  transition: clip-path 260ms cubic-bezier(0.4, 0, 0.6, 1);
+}
+body :is(.contacts-screen__links, .portfolio-footer__links) a:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+body :is(.contacts-screen__links, .portfolio-footer__links) a:is(:hover, :focus-visible)::after {
+  clip-path: inset(0);
+  animation: footer-underline-reveal 580ms linear;
+}
+body :is(.contacts-screen__links, .portfolio-footer__links) a[href*="t.me"]::after {
+  background: linear-gradient(to right, currentColor 0 calc(52% - 8px), transparent calc(52% - 8px) calc(66% - 6px), currentColor calc(66% - 6px) 100%);
+}
+@keyframes footer-underline-reveal {
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.4); }
+  20% { clip-path: inset(0 92% 0 0); animation-timing-function: cubic-bezier(0.15, 0.7, 0.25, 1); }
+  78% { clip-path: inset(0 2% 0 0); animation-timing-function: ease-out; }
+  100% { clip-path: inset(0); }
+}
+.portfolio-footer__status {
+  position: absolute;
+  right: 36px;
+  bottom: 16px;
+  color: #424242;
+  font-family: var(--font-primary-family);
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 26px;
+  letter-spacing: -0.03em;
+  text-align: right;
+}
+@media (min-width: 768px) {
+  body .portfolio-footer__email { height: 30.896px; }
+}
+@media (min-width: 768px) and (max-width: 840px) {
+  body .portfolio-footer__email { height: 24.7168px; }
+}
+@media (max-width: 767px) {
+  .portfolio-footer__status { font-size: 18px; line-height: 24px; }
+}
+@media (max-width: 700px) {
+  .portfolio-footer__status { right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(.contacts-screen__links, .portfolio-footer__links) a::after { transition: none; }
+  body :is(.contacts-screen__links, .portfolio-footer__links) a:is(:hover, :focus-visible)::after { animation: none; }
 }

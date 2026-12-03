@@ -146,7 +146,7 @@
     const init = document.createElement("script");
     init.textContent = "(() => {\n" + source.textContent + "\n})();";
     appendScript(init);
-    await Promise.all([loadScript("case-shared.js"), loadScript("case-chrome.js?v=2")]);
+    await Promise.all([loadScript("case-shared.js"), loadScript("case-chrome.js?v=footer-3")]);
   };
 
   link.addEventListener("click", async (event) => {
@@ -246,6 +246,12 @@
         const target = player.getBoundingClientRect();
         const targetRadius = getComputedStyle(player).borderRadius;
         const originalStyle = player.getAttribute("style");
+        // Keep the cover's normal-flow space while the live player flies above it.
+        // Otherwise the caption and following cases collapse until the animation ends.
+        const spacer = document.createElement("div");
+        spacer.setAttribute("aria-hidden", "true");
+        spacer.style.cssText = `width:100%;height:${target.height}px;pointer-events:none`;
+        player.before(spacer);
         const frame = (rect, borderRadius) => ({
           left: `${rect.left}px`, top: `${rect.top}px`,
           width: `${rect.width}px`, height: `${rect.height}px`, borderRadius
@@ -271,6 +277,7 @@
           player.removeAttribute("data-avalike-return-player");
           if (originalStyle === null) player.removeAttribute("style");
           else player.setAttribute("style", originalStyle);
+          spacer.remove();
           root.classList.remove("is-avalike-returning");
           navigationEvents.abort();
           opening = false;
