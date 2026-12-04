@@ -1,0 +1,29 @@
+/* Above 1440px, keep the same layout canvas and grow only the outer margins. */
+:root {
+  --page-grid-width: min(100vw, 1440px);
+  --page-grid-vw: min(1vw, 14.4px);
+  --page-grid-outer: max(0px, calc((100vw - 1440px) / 2));
+}
+
+body > main:not(.avalike-live-player-ancestor) {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+
+@media (min-width: 1440px) {
+  body .hero__nav {
+    left: calc(var(--page-grid-outer) + var(--page-padding));
+  }
+  body .hero__top-links.hero__top-links--floating {
+    right: calc(var(--page-grid-outer) + var(--page-padding));
+  }
+  body .portfolio-header,
+  body .case-nav,
+  body .case-section-nav {
+    left: calc(var(--page-grid-outer) + var(--case-page-x, 36px));
+  }
+  body .portfolio-header__actions,
+  body .back-to-top {
+    right: calc(var(--page-grid-outer) + var(--case-page-x, 36px));
+  }
+}

@@ -92,7 +92,7 @@
       --arrow-width: 13.333px;
       --arrow-height: 12.378px;
       --hero-intro-size: var(--font-primary-size);
-      --hero-intro-line-height: var(--font-primary-line-height);
+      --hero-intro-line-height: 28px;
       --font-primary-menu-gap: calc(var(--font-primary-line-height) * 0.7142857);
       --font-primary-link-gap: calc(var(--font-primary-line-height) * 1.2142857);
       --font-primary-floating-gap: calc(var(--font-primary-line-height) * 1.6071429);
@@ -269,7 +269,7 @@
     .hero__copy-icon {
       display: block;
       flex: none;
-      transform: translateY(1px);
+      transform: translateY(2px);
     }
 
     .hero__copy-sheets {
@@ -327,6 +327,7 @@
 
     /* Vertical hero positions scale from a 700px viewport height. */
     .hero__intro {
+      --font-primary-line-height: var(--hero-intro-line-height);
       position: absolute;
       top: calc(100svh * 258 / 700);
       left: calc(var(--page-padding) + 201px);
@@ -518,7 +519,7 @@
       left: 50%;
       display: block;
       width: auto;
-      height: clamp(150px, 18vw, 270px);
+      height: clamp(150px, calc(18 * var(--page-grid-vw, 1vw)), 270px);
       max-height: 100%;
       object-fit: contain;
       opacity: 0;
@@ -627,7 +628,7 @@
         position: absolute;
         top: 50%;
         left: 50%;
-        width: 82vw;
+        width: calc(82 * var(--page-grid-vw, 1vw));
         max-height: 73dvh;
         object-fit: contain;
         transform: translate3d(-50%, -50%, 0) rotate(var(--card-rotation)) scale(var(--card-scale));
@@ -740,7 +741,7 @@
         display: block;
         width: var(--photo-width);
         height: var(--photo-height);
-        max-width: 38vw;
+        max-width: calc(38 * var(--page-grid-vw, 1vw));
         max-height: 72vh;
         object-fit: contain;
         opacity: 0;
@@ -769,9 +770,9 @@
       .desktop-photo-composition.is-focused .desktop-photo-composition__card:not(.is-focused) { opacity: .2; }
       .desktop-photo-composition__card.is-focused {
         z-index: 40 !important;
-        width: 80vw;
+        width: calc(80 * var(--page-grid-vw, 1vw));
         height: auto;
-        max-width: 80vw;
+        max-width: calc(80 * var(--page-grid-vw, 1vw));
         max-height: 82vh;
         object-fit: contain;
         transform: translate3d(-50%, -50%, 0) rotate(0deg) scale(1) !important;
@@ -828,9 +829,9 @@
       right: 16px;
       bottom: 42px;
       display: block;
-      width: min(681.6px, calc(80vw - 25.6px));
+      width: min(681.6px, calc(calc(80 * var(--page-grid-vw, 1vw)) - 25.6px));
       height: auto;
-      max-width: calc(100vw - 32px);
+      max-width: calc(calc(100 * var(--page-grid-vw, 1vw)) - 32px);
     }
 
     .hero__email--bottom {
@@ -961,7 +962,7 @@
     .facts-screen__portrait {
       position: absolute;
       top: calc(52px + var(--case-heading-height) + 47px);
-      left: calc(var(--page-padding) + 39.8611vw);
+      left: calc(var(--page-padding) + calc(39.8611 * var(--page-grid-vw, 1vw)));
       width: 162px;
       height: auto;
       transform: none;
@@ -1103,9 +1104,9 @@
     }
 
     .facts-screen__gallery {
-      --photo-width: 5.8333333333vw;
+      --photo-width: calc(5.8333333333 * var(--page-grid-vw, 1vw));
       /* 132px at 1440px; scale with the horizontal space between photos. */
-      --photo-row-gap: max(32px, calc((100vw - 2 * var(--page-padding) - 35vw) * 0.1513761468));
+      --photo-row-gap: max(32px, calc((calc(100 * var(--page-grid-vw, 1vw)) - 2 * var(--page-padding) - calc(35 * var(--page-grid-vw, 1vw))) * 0.1513761468));
       position: absolute;
       top: 1300px;
       right: var(--page-padding);
@@ -1221,7 +1222,7 @@
 
     @media (min-width: 1000px) {
       .facts-screen {
-        min-height: calc(1300px + 252px + 3 * max(32px, (100vw - 2 * var(--page-padding) - 35vw) * 0.1513761468) + 100px);
+        min-height: calc(1300px + 252px + 3 * max(32px, (calc(100 * var(--page-grid-vw, 1vw)) - 2 * var(--page-padding) - calc(35 * var(--page-grid-vw, 1vw))) * 0.1513761468) + 100px);
       }
     }
 
@@ -1258,7 +1259,7 @@
 
     .contacts-screen__email {
       width: auto;
-      max-width: calc(100vw - (2 * var(--page-padding)));
+      max-width: calc(calc(100 * var(--page-grid-vw, 1vw)) - (2 * var(--page-padding)));
       height: var(--case-heading-height);
     }
 
@@ -1593,7 +1594,7 @@
         position: absolute;
         top: 27vh;
         left: var(--page-padding);
-        width: calc(100vw - var(--page-padding) * 2);
+        width: calc(calc(100 * var(--page-grid-vw, 1vw)) - var(--page-padding) * 2);
         margin-top: 0;
         font-size: var(--hero-intro-size);
         line-height: var(--hero-intro-line-height);
@@ -1622,7 +1623,7 @@
       .hero__katya {
         right: 16px;
         bottom: 42px;
-        width: calc(80vw - 25.6px);
+        width: calc(calc(80 * var(--page-grid-vw, 1vw)) - 25.6px);
         height: auto;
       }
 
@@ -1777,7 +1778,7 @@
 
       .contacts-screen__copy {
         top: 4px;
-        left: min(78vw, 500px);
+        left: min(calc(78 * var(--page-grid-vw, 1vw)), 500px);
       }
     }
 
@@ -1786,27 +1787,27 @@
         left: auto;
         right: var(--page-padding);
         margin-right: 0;
-        width: min(681.6px, calc(80vw - 25.6px));
+        width: min(681.6px, calc(calc(80 * var(--page-grid-vw, 1vw)) - 25.6px));
       }
     }
 
     @media (min-width: 1000px) {
       .hero__katya {
-        width: min(824.736px, calc(96.8vw - 30.976px));
+        width: min(824.736px, calc(calc(96.8 * var(--page-grid-vw, 1vw)) - 30.976px));
       }
     }
 
     @media (min-width: 701px) and (max-width: 999px) {
       .hero__intro {
-        left: calc(16.6667vw - 12.667px);
+        left: calc(calc(16.6667 * var(--page-grid-vw, 1vw)) - 12.667px);
       }
     }
 
     @media (min-width: 701px) and (max-width: 999px) {
       .hero__mukha {
-        left: clamp(26px, calc(26vw - 156px), 104px);
+        left: clamp(26px, calc(calc(26 * var(--page-grid-vw, 1vw)) - 156px), 104px);
         right: auto;
-        width: clamp(83.456px, calc(6.9547vw + 34.773px), 104.32px);
+        width: clamp(83.456px, calc(calc(6.9547 * var(--page-grid-vw, 1vw)) + 34.773px), 104.32px);
         height: auto;
         translate: 0;
       }
@@ -1815,7 +1816,7 @@
     @media (max-width: 700px) {
       .hero__intro {
         left: var(--page-padding);
-        width: calc(100vw - (2 * var(--page-padding)));
+        width: calc(calc(100 * var(--page-grid-vw, 1vw)) - (2 * var(--page-padding)));
       }
     }
 
@@ -1983,7 +1984,7 @@
       :root {
         /* The 646-unit facts heading is widest per unit of lowercase height.
            Use all 12 columns between the existing page gutters as the shared limit. */
-        --heading-x-height: calc((100vw - 2 * var(--page-padding)) * 28.514 / 646);
+        --heading-x-height: calc((calc(100 * var(--page-grid-vw, 1vw)) - 2 * var(--page-padding)) * 28.514 / 646);
         --case-heading-height: calc(var(--heading-x-height) * 39 / 27.388);
         /* Three lines: measure lowercase letters in one line, not the whole block. */
         --friends-heading-height: calc(var(--heading-x-height) * 102 / 23.135);
@@ -2062,7 +2063,7 @@
 
     @media (max-width: 319px) {
       .contacts-screen__links {
-        width: calc(100vw - (2 * var(--page-padding)));
+        width: calc(calc(100 * var(--page-grid-vw, 1vw)) - (2 * var(--page-padding)));
         justify-content: space-between;
         gap: 0;
       }
@@ -2125,7 +2126,7 @@
       .hero__katya {
         right: 16px;
         bottom: 42px;
-        width: calc(80vw - 25.6px);
+        width: calc(calc(80 * var(--page-grid-vw, 1vw)) - 25.6px);
         transform: translateY(-26px);
       }
     }
@@ -2303,6 +2304,7 @@
     }
 
     @media (min-width: 1000px) {
+      .hero__mukha { margin-left: -4px; margin-top: 8px; }
       .hero__intro { margin-top: -4px; }
       .hero__katya { margin-right: -4px; margin-bottom: -4px; }
     }
@@ -2313,6 +2315,7 @@
   <script src="email-toast.js?v=footer-3" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css?v=grid32" />
   <script src="mobile-navigation.js" defer></script>
+  <link rel="stylesheet" href="page-grid.css?v=1">
 </head>
 <body>
   <script>
@@ -2393,8 +2396,8 @@
         <span class="hero__email-text">katya@mukha.design</span>
         <svg class="hero__copy-icon" width="21.25" height="28" viewBox="0 0 21.25 28" fill="none" stroke="currentColor" aria-hidden="true">
           <g class="hero__copy-sheets" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.5 6.5h7.75a2 2 0 0 1 2 2v7.75"/>
-            <rect x="7.25" y="9.75" width="9.75" height="9.75" rx="2"/>
+            <path d="M10.5 6.5h6.25a3.5 3.5 0 0 1 3.5 3.5v6.25"/>
+            <rect x="7.25" y="9.75" width="9.75" height="9.75" rx="2.75"/>
           </g>
           <g class="hero__copy-checks" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
             <path d="m6.5 13.5 3.5 3.5 6.5-6.5" pathLength="1"/>
@@ -2491,12 +2494,12 @@
 
     <section class="facts-screen" id="facts" aria-labelledby="facts-title">
       <img class="facts-screen__title" id="facts-title" src="facts.svg" alt="Пара фактов обо мне">
-      <span class="facts-screen__marker" style="--marker-x:30.4167vw;--marker-y:122px">1</span>
-      <span class="facts-screen__marker" style="--marker-x:25.2083vw;--marker-y:103px">3</span>
-      <span class="facts-screen__marker" style="--marker-x:54.375vw;--marker-y:58px">4</span>
-      <span class="facts-screen__marker" style="--marker-x:9.3056vw;--marker-y:683px">13</span>
-      <span class="facts-screen__marker" style="--marker-x:58.5417vw;--marker-y:205px">16</span>
-      <span class="facts-screen__marker" style="--marker-x:68.8194vw;--marker-y:205px">24</span>
+      <span class="facts-screen__marker" style="--marker-x:calc(30.4167 * var(--page-grid-vw, 1vw));--marker-y:122px">1</span>
+      <span class="facts-screen__marker" style="--marker-x:calc(25.2083 * var(--page-grid-vw, 1vw));--marker-y:103px">3</span>
+      <span class="facts-screen__marker" style="--marker-x:calc(54.375 * var(--page-grid-vw, 1vw));--marker-y:58px">4</span>
+      <span class="facts-screen__marker" style="--marker-x:calc(9.3056 * var(--page-grid-vw, 1vw));--marker-y:683px">13</span>
+      <span class="facts-screen__marker" style="--marker-x:calc(58.5417 * var(--page-grid-vw, 1vw));--marker-y:205px">16</span>
+      <span class="facts-screen__marker" style="--marker-x:calc(68.8194 * var(--page-grid-vw, 1vw));--marker-y:205px">24</span>
       <div class="facts-screen__portrait" data-media-skeleton>
         <img src="katya.png" alt="Катя Муха" width="325" height="417">
         <span class="facts-screen__marker facts-screen__marker--portrait" style="--portrait-x:25.93%;--portrait-y:12.99%">2</span>
@@ -4063,19 +4066,23 @@
     });
 
     const heroCopyConfirmation = emailButton.querySelector(".hero__copy-confirmation");
-    let heroCopiedTimer;
+    const resetHeroCopyWhenOffscreen = () => {
+      if (!emailButton.classList.contains("is-copied") || heroScreen.getBoundingClientRect().bottom > 0) return;
+      emailButton.classList.remove("is-copied");
+      emailButton.setAttribute("aria-label", "Скопировать email katya@mukha.design");
+      heroCopyConfirmation.textContent = "";
+    };
     const handleEmailCopy = async () => {
       if (!(await window.siteEmailCopy.copy(email))) return;
 
-      clearTimeout(heroCopiedTimer);
       emailButton.classList.add("is-copied");
+      emailButton.setAttribute("aria-label", "Почта скопирована: katya@mukha.design");
       heroCopyConfirmation.textContent = "Почта скопирована";
-      heroCopiedTimer = setTimeout(() => {
-        emailButton.classList.remove("is-copied");
-        heroCopyConfirmation.textContent = "";
-      }, 1800);
+      resetHeroCopyWhenOffscreen();
     };
     emailButton.addEventListener("click", handleEmailCopy);
+    listenOnHome(window, "scroll", resetHeroCopyWhenOffscreen, { passive: true });
+    listenOnHome(window, "resize", resetHeroCopyWhenOffscreen, { passive: true });
 
     listenOnHome(document, 'DOMContentLoaded', () => {
       window.siteEmailCopy.bind(document.querySelector('.contacts-screen__email'), {

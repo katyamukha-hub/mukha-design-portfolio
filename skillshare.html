@@ -55,8 +55,8 @@
       --page-x: 24px;
       --grid-gap: 20px;
       --case-content-max: 1444px;
-      --case-content-frame: min(var(--case-content-max), calc(100vw - var(--page-x) * 2));
-      --case-content-gutter: calc((100vw - var(--case-content-frame)) / 2);
+      --case-content-frame: min(var(--case-content-max), calc(var(--page-grid-width, 100vw) - var(--page-x) * 2));
+      --case-content-gutter: calc((var(--page-grid-width, 100vw) - var(--case-content-frame)) / 2);
       --case-content-column: calc((var(--case-content-frame) - var(--grid-gap) * 11) / 12);
       --case-content-offset: calc(var(--case-content-column) * 2 + var(--grid-gap) * 2);
       --block-gap: 80px;
@@ -251,7 +251,7 @@
       left: var(--page-x);
       bottom: 20px;
       z-index: 10;
-      width: calc(((100vw - var(--page-x) * 2 - var(--grid-gap) * 11) / 12) * 2 + var(--grid-gap));
+      width: calc(((var(--page-grid-width, 100vw) - var(--page-x) * 2 - var(--grid-gap) * 11) / 12) * 2 + var(--grid-gap));
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -312,7 +312,7 @@
       left: var(--page-x);
       top: 124px;
       z-index: 10;
-      width: calc(((100vw - var(--page-x) * 2 - var(--grid-gap) * 11) / 12) * 2 + var(--grid-gap));
+      width: calc(((var(--page-grid-width, 100vw) - var(--page-x) * 2 - var(--grid-gap) * 11) / 12) * 2 + var(--grid-gap));
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -615,7 +615,7 @@
     }
 
     .case-image-section--main-scenarios .case-image-section__content {
-      width: 100vw;
+      width: var(--page-grid-width, 100vw);
       margin-left: calc(var(--case-content-gutter) * -1);
       overflow-x: auto;
       overflow-y: visible;
@@ -639,7 +639,7 @@
 
     @media (min-width: 761px) {
       .case-image-section--main-scenarios .case-image-section__content {
-        width: 100vw;
+        width: var(--page-grid-width, 100vw);
         margin-left: calc(var(--case-content-gutter) * -1);
         padding-left: calc(var(--case-content-gutter) + var(--case-content-offset));
       }
@@ -2299,8 +2299,8 @@
 
   </style>
   <link rel="stylesheet" href="case-chrome.css" />
-  <link rel="stylesheet" href="case-shared.css" />
-  <link rel="stylesheet" href="case-layout.css?v=8" />
+  <link rel="stylesheet" href="case-shared.css?v=canvas1440" />
+  <link rel="stylesheet" href="case-layout.css?v=canvas1440" />
   <script src="case-shared.js" defer></script>
   <link rel="stylesheet" href="mobile-navigation.css" />
   <link rel="stylesheet" href="email-toast.css?v=footer-12" />
@@ -2308,6 +2308,7 @@
   <script src="mobile-navigation.js" defer></script>
   <script src="case-chrome.js?v=footer-3" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css" />
+  <link rel="stylesheet" href="page-grid.css?v=1">
 </head>
 <body>
   <main class="page">

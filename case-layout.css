@@ -66,7 +66,7 @@
 }
 
 .case-layout .case-image-section--main-scenarios .case-image-section__content {
-  width: calc((100% + 100vw) / 2);
+  width: calc((100% + var(--page-grid-width, 100vw)) / 2);
   margin-inline: 0;
   padding-inline: 0;
 }

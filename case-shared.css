@@ -157,7 +157,7 @@ body,
 .case-nav,
 .case-section-nav {
   left: var(--case-page-x);
-  width: calc(((100vw - var(--case-page-x) * 2 - var(--case-grid-gap) * 11) / 12) * 2 + var(--case-grid-gap));
+  width: calc(((var(--page-grid-width, 100vw) - var(--case-page-x) * 2 - var(--case-grid-gap) * 11) / 12) * 2 + var(--case-grid-gap));
 }
 
 .case-nav {
@@ -289,18 +289,6 @@ body,
   .case-page-footer {
     font-size: 14.4px;
     line-height: 18.4px;
-  }
-}
-
-/* Reduce the centered eight-column content only above the large desktop breakpoint. */
-@media (min-width: 1561px) {
-  :root {
-    --case-content-max: calc((min(var(--case-wide-content-max, 1444px), calc(100vw - var(--case-page-x) * 2)) + var(--case-grid-gap)) * 3 / 4 - var(--case-grid-gap));
-  }
-
-  .case-meta {
-    max-width: calc(var(--case-content-max) + var(--case-page-x) * 2);
-    margin-inline: auto;
   }
 }
 
