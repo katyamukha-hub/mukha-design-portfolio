@@ -92,7 +92,7 @@
       --arrow-width: 13.333px;
       --arrow-height: 12.378px;
       --hero-intro-size: var(--font-primary-size);
-      --hero-intro-line-height: 28px;
+      --hero-intro-line-height: 30px;
       --font-primary-menu-gap: calc(var(--font-primary-line-height) * 0.7142857);
       --font-primary-link-gap: calc(var(--font-primary-line-height) * 1.2142857);
       --font-primary-floating-gap: calc(var(--font-primary-line-height) * 1.6071429);
@@ -236,6 +236,9 @@
     }
 
     .hero__intro .hero__top-links {
+      width: fit-content;
+      flex-direction: row;
+      gap: 36px;
       margin-top: calc(2 * var(--font-primary-line-height));
       margin-left: 9px;
     }
@@ -355,7 +358,7 @@
       display: inline-block;
       width: var(--arrow-width);
       height: var(--arrow-height);
-      margin: 0 4px;
+      margin: 0 6px;
       vertical-align: -1px;
     }
 
@@ -369,6 +372,7 @@
       object-fit: contain;
       mix-blend-mode: darken;
       opacity: 0;
+      transform: translateX(var(--fly-travel-x, 0px));
       transition: opacity 180ms ease;
     }
 
@@ -698,7 +702,8 @@
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.1);
+      transform-origin: top left;
     }
 
     .hero__photo-thumbs img {
@@ -835,7 +840,8 @@
     }
 
     .hero__email--bottom {
-      position: absolute;
+      position: fixed;
+      z-index: 35;
       top: 18px;
       right: var(--page-padding);
       bottom: auto;
@@ -1501,6 +1507,12 @@
       object-fit: contain;
     }
 
+    #case-avalike [data-avalike-cover],
+    #case-avalike [data-avalike-cover] video,
+    #case-avalike [data-avalike-cover]::after {
+      border-radius: 20px;
+    }
+
     .case-screen__cover-link:is(:hover, :focus-visible) {
       opacity: 1;
     }
@@ -2144,10 +2156,10 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 250ms ease, visibility 250ms ease;
+      transition: none;
     }
 
-    body.case-active .hero__top-links--floating {
+    body.is-hero-links-handoff .hero__top-links--floating {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -2163,10 +2175,37 @@
       .hero__top-links.hero__top-links--floating { gap: var(--font-primary-floating-gap); }
     }
 
+    body.is-hero-links-handoff .hero__intro .hero__top-links { visibility: hidden; }
+    .hero__top-links--floating a {
+      display: flex;
+      align-items: center;
+      height: var(--hero-intro-line-height);
+      line-height: var(--hero-intro-line-height);
+    }
+    .hero__top-links--floating a::after { content: none; }
+    .hero__top-links--floating .hero__link-arrow {
+      margin-left: 8px;
+      margin-right: 0 !important;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero__top-links--floating a:is(:hover, :focus-visible) .hero__link-arrow { transform: translateX(4px); }
+
     /* Text and links share the header's entrance through .hero__intro. */
+    .hero__intro .hero__top-links a::after { content: none; }
+
     .hero__intro .hero__top-links .hero__link-arrow {
       width: var(--arrow-width);
-      margin-right: 8px;
+      margin-right: 0;
+      margin-left: 8px;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero__intro .hero__top-links a:is(:hover, :focus-visible) .hero__link-arrow {
+      transform: translateX(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__intro .hero__top-links .hero__link-arrow { transition: none; }
     }
 
     /* Supporting copy and navigation use the requested 18px text scale. */
@@ -2303,9 +2342,13 @@
       font-weight: 400;
     }
 
+    @media (min-width: 1445px) {
+      .hero__mukha { width: 81.5px; height: 94px; }
+    }
+
     @media (min-width: 1000px) {
-      .hero__mukha { margin-left: -4px; margin-top: 8px; }
-      .hero__intro { margin-top: -4px; }
+      .hero__mukha { margin-left: 16px; margin-top: 48px; }
+      .hero__intro { margin-top: -28px; }
       .hero__katya { margin-right: -4px; margin-bottom: -4px; }
     }
 
@@ -2315,7 +2358,7 @@
   <script src="email-toast.js?v=footer-3" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css?v=grid32" />
   <script src="mobile-navigation.js" defer></script>
-  <link rel="stylesheet" href="page-grid.css?v=1">
+  <link rel="stylesheet" href="page-grid.css?v=hero-header">
 </head>
 <body>
   <script>
@@ -2375,8 +2418,8 @@
           <span class="hero__line">в&nbsp;<em class="hero__photo-trigger" tabindex="0">документальной фотографии<span class="hero__photo-cue" aria-hidden="true"><span class="hero__photo-thumbs"><img src="assets/photo/3.png" alt="" width="932" height="1030"><img src="assets/photo/4.png" alt="" width="776" height="1036"><img src="assets/photo/5.png" alt="" width="796" height="1047"></span></span></em></span>
         </p>
         <div class="hero__top-links">
-          <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""><span>cv</span></a>
-          <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""><span>telegram</span></a>
+          <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><span>cv</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
+          <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><span>telegram</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
         </div>
       </div>
 
@@ -2602,8 +2645,8 @@
   <noscript><style>[data-media-skeleton]::after { display: none; } [data-media-skeleton] > :is(img, video) { visibility: visible; }</style></noscript>
 
   <nav class="hero__top-links hero__top-links--floating" aria-label="CV и Telegram при прокрутке">
-    <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt="">cv</a>
-    <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt="">telegram</a>
+    <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><span>cv</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
+    <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><span>telegram</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
   </nav>
   <script>
     const homePageEvents = new AbortController();
@@ -3904,8 +3947,7 @@
 
     const parallaxGroups = [
       { elements: heroScreen.querySelectorAll(".hero__intro"), speed: 0.1 },
-      { elements: heroScreen.querySelectorAll(".hero__katya"), speed: 0.24 },
-      { elements: heroScreen.querySelectorAll(".hero__status, .hero__email--bottom"), speed: 0.18 }
+      { elements: heroScreen.querySelectorAll(".hero__katya, .hero__status"), speed: 0.42 }
     ];
     let parallaxFrame;
     const mobileCaseMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -3949,13 +3991,20 @@
     mobileCaseMotion.addEventListener("change", updateMobileCaseParallax);
 
     const updateHeroParallax = () => {
-      const scrollDistance = Math.min(window.scrollY, window.innerHeight);
+      if (homePageSuspended || homePageEvents.signal.aborted) { parallaxFrame = undefined; return; }
+      const scrollDistance = mobileCaseMotion.matches ? 0 : Math.min(window.scrollY, window.innerHeight);
       parallaxGroups.forEach(({ elements, speed }) => {
         const offset = scrollDistance * speed;
         elements.forEach((element) => {
           element.style.translate = `0 ${-offset}px`;
         });
       });
+      const heroHeight = Math.max(1, heroScreen.offsetHeight);
+      const progress = Math.min(1, scrollDistance / heroHeight);
+      const flyStart = heroScreen.getBoundingClientRect().left + heroFly.offsetLeft;
+      const flyDistance = window.innerWidth - flyStart + heroFly.offsetWidth + 32;
+      const travel = document.body.classList.contains('is-fly-complete') ? Math.pow(progress, 1.15) * flyDistance : 0;
+      heroFly.style.setProperty('--fly-travel-x', `${travel}px`);
       updateMobileCaseParallax();
       alignLinkUnderlines();
       parallaxFrame = undefined;
@@ -3965,6 +4014,11 @@
       if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateHeroParallax);
       document.body.classList.toggle("case-active", window.scrollY > 80);
     }, { passive: true });
+
+    listenOnHome(window, "resize", () => {
+      if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateHeroParallax);
+    }, { passive: true });
+    mobileCaseMotion.addEventListener("change", updateHeroParallax);
 
     updateHeroParallax();
     document.body.classList.toggle("case-active", window.scrollY > 80);
@@ -4010,6 +4064,8 @@
         document.body.classList.add("is-loaded");
         window.setTimeout(() => {
           document.body.classList.add("is-fly-complete");
+          updateHeroParallax();
+          window.dispatchEvent(new Event('hero:intro-complete'));
           window.setTimeout(() => {
             loaderFly.closest(".loader-screen").remove();
           }, 180);
@@ -4092,6 +4148,8 @@
     }, { once: true });
 
   </script>
+  <script src="hero-fly-hover.js?v=1"></script>
+  <script src="hero-header-handoff.js?v=1"></script>
   <script src="avalike-transition.js?v=6"></script>
   <script src="mendi-transition.js?v=1"></script>
 </body>

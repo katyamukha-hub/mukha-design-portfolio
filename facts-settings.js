@@ -66,7 +66,7 @@
     }
     css += typeCSS('#facts .facts-screen__fact', state.common);
     for (const name of names) css += typeCSS(`#facts .facts-screen__fact--${name}`, { ...state.common, ...state.individual[name] });
-    const l = state.layout, ratio = Math.min(state.width, 1440) / 1440;
+    const l = state.layout, ratio = Math.min(state.width, 1600) / 1440;
     css += rule('#facts .facts-screen__title', `height:${l.titleHeight}px!important;width:auto!important;`);
     css += rule('#facts .facts-screen__portrait', `width:${l.portraitWidth}px!important;`);
     css += rule('#facts .facts-screen__baumanka', `width:${l.notesWidth}px!important;height:auto!important;margin-top:${l.notesGap}px!important;`);

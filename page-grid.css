@@ -1,29 +1,48 @@
-/* Above 1440px, keep the same layout canvas and grow only the outer margins. */
+/* Above 1600px, keep the same layout canvas and grow only the outer margins. */
 :root {
-  --page-grid-width: min(100vw, 1440px);
-  --page-grid-vw: min(1vw, 14.4px);
-  --page-grid-outer: max(0px, calc((100vw - 1440px) / 2));
+  --page-grid-width: min(100vw, 1600px);
+  --page-grid-vw: min(1vw, 16px);
+  --page-grid-outer: max(0px, calc((100vw - 1600px) / 2));
 }
 
 body > main:not(.avalike-live-player-ancestor) {
-  width: min(100%, 1440px);
+  width: min(100%, 1600px);
   margin-inline: auto;
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1600px) {
   body .hero__nav {
-    left: calc(var(--page-grid-outer) + var(--page-padding));
+    left: var(--page-padding);
   }
   body .hero__top-links.hero__top-links--floating {
-    right: calc(var(--page-grid-outer) + var(--page-padding));
+    right: var(--page-padding);
   }
-  body .portfolio-header,
+  body .portfolio-header {
+    left: var(--case-page-x, 36px);
+  }
+  body .portfolio-header__actions {
+    right: var(--case-page-x, 36px);
+  }
   body .case-nav,
   body .case-section-nav {
     left: calc(var(--page-grid-outer) + var(--case-page-x, 36px));
   }
-  body .portfolio-header__actions,
   body .back-to-top {
     right: calc(var(--page-grid-outer) + var(--case-page-x, 36px));
   }
+  /* Keep the hero artwork and status against the viewport, beyond the centered canvas. */
+  body .hero { overflow: visible; }
+  body .hero__katya,
+  body .hero__status {
+    right: calc(var(--page-padding) - var(--page-grid-outer));
+  }
 }
+
+@media (width > 1600px) {
+  body .hero__katya {
+    width: 989.6832px; /* 824.736px × 1.2; keep the existing right/bottom anchors. */
+  }
+}
+
+/* Let the fly leave the viewport without introducing horizontal scrolling. */
+body:has(.hero) { overflow-x: clip; }

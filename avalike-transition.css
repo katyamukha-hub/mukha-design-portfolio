@@ -1,3 +1,10 @@
+[data-avalike-destination],
+[data-avalike-destination] video,
+.avalike-live-player,
+.avalike-live-slot {
+  border-radius: 20px;
+}
+
 .avalike-cover-player {
   position: relative;
   border-radius: inherit;
