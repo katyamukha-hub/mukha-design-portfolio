@@ -22,7 +22,7 @@
       labelGap: 4, bodyGap: 20, paragraphGap: 20
     },
     individual: { one: {}, two: {}, three: {} },
-    layout: { portraitWidth: 162, portraitTop: 129.896, portraitX: 42.0833, notesWidth: 248, notesGap: 20,
+    layout: { portraitWidth: 129.6, portraitTop: 129.896, portraitX: 42.0833, notesWidth: 248, notesGap: 20,
       galleryGap: 76, photoWidth: 84, photoRowGap: 132, numberGap: 20,
       numberFont: 2, numberSize: 9, numberWeight: 400, numberLine: 6, numberSpacing: 6,
       sectionPadding: 52, sectionBottom: 100, titleHeight: 30.896,

@@ -49,7 +49,7 @@
   }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 530px) {
   .hero__nav-toggle span,
   .portfolio-header__toggle span {
     transform-origin: center;
@@ -58,7 +58,7 @@
 
   .hero__nav.is-open .hero__nav-toggle span:first-child,
   .portfolio-header.is-open .portfolio-header__toggle span:first-child {
-    transform: translateY(8.25px) rotate(45deg);
+    transform: translateY(var(--burger-offset, 8.25px)) rotate(45deg);
   }
 
   .hero__nav.is-open .hero__nav-toggle span:nth-child(2),
@@ -68,7 +68,7 @@
 
   .hero__nav.is-open .hero__nav-toggle span:last-child,
   .portfolio-header.is-open .portfolio-header__toggle span:last-child {
-    transform: translateY(-8.25px) rotate(-45deg);
+    transform: translateY(calc(-1 * var(--burger-offset, 8.25px))) rotate(-45deg);
   }
 
   @media (prefers-reduced-motion: reduce) {

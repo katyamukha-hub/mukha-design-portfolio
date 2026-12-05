@@ -230,7 +230,7 @@
       .portfolio-footer__links { gap: 20px; flex-wrap: wrap; }
     }
 
-    @media (max-width: 479px) {
+    @media (max-width: 530px) {
       .portfolio-header__actions { gap: 15px; }
       .portfolio-header__toggle {
         display: flex;
@@ -268,7 +268,7 @@
   [data-case-header="mendi"] + .case-hero .case-hero__title { font-size: 46px; }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 530px) {
   /* The legacy shared nav rule must not expose links while the burger is closed. */
   .portfolio-header:not(.is-open) .portfolio-header__nav { display: none; }
 }

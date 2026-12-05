@@ -15,7 +15,8 @@
     frame = 0;
     if (suspended || !hero.isConnected) return;
     const sourceBounds = source.getBoundingClientRect();
-    const menuTop = menu.getBoundingClientRect().top;
+    const menuTop = menu.getBoundingClientRect().top +
+      (parseFloat(getComputedStyle(menu).lineHeight) - sourceBounds.height) / 2;
     const padding = parseFloat(getComputedStyle(hero).paddingRight) || 32;
     const styles = getComputedStyle(source);
     const ready = document.body.classList.contains('is-fly-complete');

@@ -33,6 +33,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <style>
     @font-face {
+      font-family: "CoFo Sans Trial";
+      src: url("assets/fonts/cofosanspro-medium-trial.woff") format("woff");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
       font-family: "CoFo Drifter VF Trial";
       src: url("assets/fonts/CoFoDrifter-VF-Trial.ttf") format("truetype");
       font-weight: 100 900;
@@ -76,6 +84,8 @@
       --background: #f8f8f7;
       --text: #424242;
       --page-padding: 32px;
+      --hero-fly-width: 104.32px;
+      --hero-fly-height: 120.32px;
       --grid-gutter: 20px;
       --font-primary-family: "CoFo Sans Trial", Arial, sans-serif;
       --font-primary-weight: 300;
@@ -354,6 +364,13 @@
       white-space: nowrap;
     }
 
+    .hero__nowrap,
+    .hero__photo-word { display: inline-block; white-space: nowrap; }
+
+    @media (max-width: 530px) {
+      .hero__line { display: inline; white-space: normal; }
+    }
+
     .hero__arrow {
       display: inline-block;
       width: var(--arrow-width);
@@ -363,17 +380,24 @@
     }
 
     .hero__mukha {
+      width: var(--hero-fly-width);
+      height: var(--hero-fly-height);
       position: absolute;
       top: calc(100svh * 149 / 700);
       left: calc(var(--page-padding) + 68px);
       display: block;
-      width: 130.4px;
-      height: 150.4px;
       object-fit: contain;
       mix-blend-mode: darken;
       opacity: 0;
       transform: translateX(var(--fly-travel-x, 0px));
       transition: opacity 180ms ease;
+    }
+
+    @media (max-width: 700px) {
+      :root {
+        --hero-fly-width: 83.456px;
+        --hero-fly-height: 96.256px;
+      }
     }
 
     /* Effect preset: "закрашивание мушки" — toggle .hero__mukha-overlay on to restore. */
@@ -438,12 +462,12 @@
     body.skip-home-intro .loader-screen { display: none; }
 
     .loader-fly {
+      width: var(--hero-fly-width);
+      height: var(--hero-fly-height);
       position: fixed;
       z-index: 100;
       top: 50%;
       left: 50%;
-      width: 81.5px;
-      height: 94px;
       object-fit: contain;
       pointer-events: none;
       transform: translate(-50%, -50%);
@@ -451,9 +475,7 @@
 
       transition:
         top 600ms cubic-bezier(0.65, 0, 0.35, 1),
-        left 600ms cubic-bezier(0.65, 0, 0.35, 1),
-        width 600ms cubic-bezier(0.65, 0, 0.35, 1),
-        height 600ms cubic-bezier(0.65, 0, 0.35, 1);
+        left 600ms cubic-bezier(0.65, 0, 0.35, 1);
     }
 
     .loader-fly.is-spinning {
@@ -699,9 +721,10 @@
     }
 
     .hero__photo-thumbs {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 0;
       transform: translateY(-2px) scale(1.1);
       transform-origin: top left;
     }
@@ -710,15 +733,72 @@
       display: block;
       width: auto;
       height: 20px;
+      border-radius: 0;
       object-fit: contain;
+      transform-origin: left center;
       transition: transform 250ms cubic-bezier(.22,.75,.25,1);
       will-change: transform;
     }
 
+    .hero__thumb-slot {
+      display: block;
+      flex: none;
+      height: 20px;
+      margin-right: 2px;
+      overflow: hidden;
+    }
+    .hero__thumb-slot:last-child { margin-right: 0; }
+    .hero__photo-thumbs:hover .hero__thumb-slot:not(.is-clipping) { overflow: visible; }
+
+    .hero__photo-cue::after {
+      content: "смотреть фотографии";
+      position: absolute;
+      z-index: 45;
+      top: calc(100% + 12px);
+      left: var(--photo-tooltip-center-x, 50%);
+      padding: 3px 9px 5px;
+      border-radius: 10px;
+      background: #323232;
+      color: #fff;
+      font: 500 13px/18px var(--font-primary-family);
+      letter-spacing: 0;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 3px);
+      transition: opacity 160ms ease, transform 220ms ease, visibility 160ms;
+    }
+    @supports (corner-shape: superellipse(1.5)) {
+      .hero__photo-cue::after {
+        border-radius: 12px;
+        corner-shape: superellipse(1.5);
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .hero__photo-cue:hover::after {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+      }
+    }
+    .hero__photo-trigger:focus-visible .hero__photo-cue::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+    .hero__photo-trigger.is-photos-open .hero__photo-cue::after {
+      opacity: 0;
+      visibility: hidden;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__photo-cue::after { transition: none; }
+    }
+
     @media (min-width: 768px) {
-      .hero__photo-thumbs:hover img:nth-child(1) { transform: translate(-2px, 0) scale(1.01); }
-      .hero__photo-thumbs:hover img:nth-child(2) { transform: translate(0, -2px) scale(1.01); }
-      .hero__photo-thumbs:hover img:nth-child(3) { transform: translate(2px, 0) scale(1.01); }
+      .hero__photo-thumbs:hover .hero__thumb-slot:nth-child(1) img { transform: translate(-2px, 0) scale(1.01); }
+      .hero__photo-thumbs:hover .hero__thumb-slot:nth-child(2) img { transform: translate(0, -2px) scale(1.01); }
+      .hero__photo-thumbs:hover .hero__thumb-slot:nth-child(3) img { transform: translate(2px, 0) scale(1.01); }
       .hero__photo-thumbs img { cursor: pointer; }
 
       .desktop-photo-composition {
@@ -969,7 +1049,7 @@
       position: absolute;
       top: calc(52px + var(--case-heading-height) + 47px);
       left: calc(var(--page-padding) + calc(39.8611 * var(--page-grid-vw, 1vw)));
-      width: 162px;
+      width: 129.6px;
       height: auto;
       transform: none;
     }
@@ -1612,10 +1692,6 @@
         line-height: var(--hero-intro-line-height);
       }
 
-      .hero__line {
-        white-space: normal;
-      }
-
       .hero__links {
         margin-top: 36px;
       }
@@ -1819,8 +1895,6 @@
       .hero__mukha {
         left: clamp(26px, calc(calc(26 * var(--page-grid-vw, 1vw)) - 156px), 104px);
         right: auto;
-        width: clamp(83.456px, calc(calc(6.9547 * var(--page-grid-vw, 1vw)) + 34.773px), 104.32px);
-        height: auto;
         translate: 0;
       }
     }
@@ -1856,23 +1930,13 @@
     }
 
     @media (max-width: 999px) {
-      .hero__mukha {
-        width: 104.32px;
-        height: 120.32px;
-        clip-path: inset(0 5% 0 8%);
-      }
 
-      .loader-fly {
-        width: 65.2px;
-        height: 75.2px;
-      }
+
+
     }
 
     @media (max-width: 700px) {
-      .hero__mukha {
-        width: 83.456px;
-        height: 96.256px;
-      }
+
     }
 
     @media (min-width: 1000px) {
@@ -1880,17 +1944,12 @@
         top: calc(100svh * 149 / 700);
         left: 104px;
         right: auto;
-        width: 130.4px;
-        height: 150.4px;
       }
     }
 
     /* Стандартный десктоп: 1000–1444 px. */
     @media (min-width: 1000px) and (max-width: 1444px) {
-      .hero__mukha {
-        width: 104.32px;
-        height: 120.32px;
-      }
+
 
       .case-screen {
         min-height: 100svh;
@@ -1909,8 +1968,6 @@
 
       .hero__mukha {
         top: calc(100svh * 117 / 700);
-        width: 83.456px;
-        height: 96.256px;
       }
     }
 
@@ -2090,7 +2147,7 @@
       }
     }
 
-    @media (max-width: 479px) {
+    @media (max-width: 530px) {
       .hero__nav {
         z-index: 31;
         height: auto;
@@ -2098,8 +2155,9 @@
 
       .hero__nav-toggle {
         display: flex;
+        --burger-offset: 9.25px;
         width: 28px;
-        height: 24px;
+        height: 26px;
         padding: 3px 2px;
         flex-direction: column;
         justify-content: space-between;
@@ -2274,7 +2332,8 @@
     }
 
     .hero__email {
-      line-height: var(--case-heading-height);
+      height: var(--font-primary-line-height);
+      line-height: var(--font-primary-line-height);
     }
 
     @media (width < 1200px) {
@@ -2342,18 +2401,22 @@
       font-weight: 400;
     }
 
-    @media (min-width: 1445px) {
-      .hero__mukha { width: 81.5px; height: 94px; }
-    }
-
     @media (min-width: 1000px) {
       .hero__mukha { margin-left: 16px; margin-top: 48px; }
       .hero__intro { margin-top: -28px; }
       .hero__katya { margin-right: -4px; margin-bottom: -4px; }
     }
 
+    /* One vertical position across tablet and desktop layouts. */
+    @media (min-width: 701px) {
+      .hero__intro {
+        top: calc(100svh * 228 / 700 - 14px);
+        margin-top: 0;
+      }
+    }
+
   </style>
-  <link rel="stylesheet" href="mobile-navigation.css" />
+  <link rel="stylesheet" href="mobile-navigation.css?v=burger530" />
   <link rel="stylesheet" href="email-toast.css?v=footer-12" />
   <script src="email-toast.js?v=footer-3" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css?v=grid32" />
@@ -2414,8 +2477,8 @@
       <div class="hero__intro">
         <p id="hero-title">
           <span class="hero__line">привет, я&nbsp;Катя <img class="hero__arrow" src="assets/Icons/arrow.svg" alt=""> продуктовый дизайнер</span>
-          <span class="hero__line">с&nbsp;инженерной базой и&nbsp;17-летним опытом</span>
-          <span class="hero__line">в&nbsp;<em class="hero__photo-trigger" tabindex="0">документальной фотографии<span class="hero__photo-cue" aria-hidden="true"><span class="hero__photo-thumbs"><img src="assets/photo/3.png" alt="" width="932" height="1030"><img src="assets/photo/4.png" alt="" width="776" height="1036"><img src="assets/photo/5.png" alt="" width="796" height="1047"></span></span></em></span>
+          <span class="hero__line">с&nbsp;инженерной базой <span class="hero__nowrap">и&nbsp;17-летним</span> опытом</span>
+          <span class="hero__line">в&nbsp;<em class="hero__photo-trigger" tabindex="0">документальной <span class="hero__photo-word">фотографии<span class="hero__photo-cue" aria-hidden="true"><span class="hero__photo-thumbs"><img src="assets/photo/3.png" alt="" width="932" height="1030"><img src="assets/photo/4.png" alt="" width="776" height="1036"><img src="assets/photo/5.png" alt="" width="796" height="1047"></span></span></span></em></span>
         </p>
         <div class="hero__top-links">
           <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><span>cv</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
@@ -2977,6 +3040,30 @@
     photoStack.append(...heroPhotos.map(makePhotoClone));
     const loopPhotos = [...photoStack.querySelectorAll("img")];
     const photoThumbs = [...document.querySelectorAll(".hero__photo-thumbs img")];
+    const thumbStrip = document.querySelector('.hero__photo-thumbs');
+    photoThumbs.forEach(thumb => {
+      const slot = document.createElement('span');
+      slot.className = 'hero__thumb-slot';
+      slot.style.width = getComputedStyle(thumb).width;
+      thumb.before(slot);
+      slot.append(thumb);
+    });
+    const syncThumbSlot = thumb => {
+      const slot = thumb.parentElement;
+      if (slot?.classList.contains('hero__thumb-slot')) slot.style.width = getComputedStyle(thumb).width;
+    };
+    const photoCue = document.querySelector('.hero__photo-cue');
+    const alignPhotoTooltip = () => {
+      const middle = photoThumbs[1];
+      if (!middle || !photoCue) return;
+      const cueBounds = photoCue.getBoundingClientRect();
+      const middleBounds = middle.getBoundingClientRect();
+      photoCue.style.setProperty('--photo-tooltip-center-x', `${middleBounds.left + middleBounds.width / 2 - cueBounds.left}px`);
+    };
+    photoThumbs.forEach(photo => photo.addEventListener('load', alignPhotoTooltip));
+    listenOnHome(window, 'resize', alignPhotoTooltip, { passive: true });
+    document.fonts.ready.then(alignPhotoTooltip);
+    alignPhotoTooltip();
     let lastViewedPhoto = 2;
     let previewPhotoIndices = [2, 3, 4];
     let activePhoto = heroPhotos.length + lastViewedPhoto;
@@ -3017,8 +3104,95 @@
         const source = heroPhotos[previewPhotoIndices[index]];
         if (source.naturalWidth && source.naturalHeight) thumb.style.width = `${20 * source.naturalWidth / source.naturalHeight}px`;
         thumb.src = source.getAttribute("src");
+        syncThumbSlot(thumb);
       });
+      alignPhotoTooltip();
     };
+
+    let nextPreviewPhoto = 5;
+    let thumbCycleBusy = false;
+    const thumbCycleAnimations = new Set();
+    const canCycleThumbs = () => {
+      if (homePageSuspended || homePageEvents.signal.aborted || document.hidden ||
+          !document.body.classList.contains('is-fly-complete') ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          photoTrigger.matches(':hover, :focus-within') ||
+          photoTrigger.classList.contains('is-photos-open') ||
+          document.querySelector('.desktop-photo-composition.is-open, .mobile-photo-viewer.is-open')) return false;
+      const bounds = heroScreen.getBoundingClientRect();
+      return bounds.bottom > 0 && bounds.top < window.innerHeight;
+    };
+    const cyclePhotoThumb = async () => {
+      if (thumbCycleBusy || !canCycleThumbs()) return;
+      thumbCycleBusy = true;
+      const first = photoThumbs[0];
+      const slot = first.parentElement;
+      const previousLast = photoThumbs[2].parentElement;
+      const animations = [];
+      let alignmentFrame = 0;
+      const followMiddle = () => {
+        alignPhotoTooltip();
+        alignmentFrame = requestAnimationFrame(followMiddle);
+      };
+      try {
+        let next = nextPreviewPhoto % heroPhotos.length;
+        while (previewPhotoIndices.includes(next)) next = (next + 1) % heroPhotos.length;
+        const source = heroPhotos[next];
+        await source.decode();
+        if (!canCycleThumbs()) return;
+        const width = parseFloat(getComputedStyle(first).width);
+        const height = parseFloat(getComputedStyle(first).height);
+        const nextWidth = height * source.naturalWidth / source.naturalHeight;
+        const animate = (element, frames, timing) => {
+          const animation = element.animate(frames, { easing: 'cubic-bezier(.45,0,.2,1)', fill: 'both', ...timing });
+          animations.push(animation);
+          thumbCycleAnimations.add(animation);
+          return animation;
+        };
+        slot.classList.add('is-clipping');
+        alignmentFrame = requestAnimationFrame(followMiddle);
+        // The image stays at its full width; only its clipping window collapses.
+        const outgoing = animate(slot, [
+          { width: `${width}px`, marginRight: '2px' },
+          { width: '0px', marginRight: '0px' }
+        ], { duration: 420 });
+        await outgoing.finished;
+        slot.style.width = '0px';
+        slot.style.marginRight = '0px';
+        outgoing.cancel();
+        // Reuse the clipped-away first slot at the right end, leaving two visible photos.
+        previousLast.style.marginRight = '0px';
+        thumbStrip.append(slot);
+        photoThumbs.push(photoThumbs.shift());
+        previewPhotoIndices.push(next);
+        previewPhotoIndices.shift();
+        lastViewedPhoto = previewPhotoIndices[1];
+        first.style.width = `${nextWidth}px`;
+        first.src = source.getAttribute('src');
+        nextPreviewPhoto = (next + 1) % heroPhotos.length;
+        const timing = { duration: 440, delay: 100 };
+        const incoming = animate(slot, [{ width: '0px' }, { width: `${nextWidth}px` }], timing);
+        animate(previousLast, [{ marginRight: '0px' }, { marginRight: '2px' }], timing);
+        await incoming.finished;
+      } catch { /* Leave a complete, usable strip if loading or the animation is interrupted. */ }
+      finally {
+        cancelAnimationFrame(alignmentFrame);
+        animations.forEach(animation => { animation.cancel(); thumbCycleAnimations.delete(animation); });
+        photoThumbs.forEach(thumb => {
+          syncThumbSlot(thumb);
+          thumb.parentElement.style.removeProperty('margin-right');
+          thumb.parentElement.classList.remove('is-clipping');
+        });
+        alignPhotoTooltip();
+        thumbCycleBusy = false;
+      }
+    };
+    const thumbCycleTimer = window.setInterval(cyclePhotoThumb, 3600);
+    homePageEvents.signal.addEventListener('abort', () => {
+      clearInterval(thumbCycleTimer);
+      thumbCycleAnimations.forEach(animation => animation.cancel());
+      thumbCycleAnimations.clear();
+    }, { once: true });
 
     const collapsePhotosToThumbs = () => {
       const stackBounds = photoStack.getBoundingClientRect();
@@ -4003,7 +4177,8 @@
       const progress = Math.min(1, scrollDistance / heroHeight);
       const flyStart = heroScreen.getBoundingClientRect().left + heroFly.offsetLeft;
       const flyDistance = window.innerWidth - flyStart + heroFly.offsetWidth + 32;
-      const travel = document.body.classList.contains('is-fly-complete') ? Math.pow(progress, 1.15) * flyDistance : 0;
+      const flightProgress = Math.min(1, progress / 0.55);
+      const travel = document.body.classList.contains('is-fly-complete') ? Math.pow(flightProgress, 0.85) * flyDistance : 0;
       heroFly.style.setProperty('--fly-travel-x', `${travel}px`);
       updateMobileCaseParallax();
       alignLinkUnderlines();
@@ -4059,8 +4234,6 @@
         const target = heroFly.getBoundingClientRect();
         loaderFly.style.top = `${target.top + target.height / 2}px`;
         loaderFly.style.left = `${target.left + target.width / 2}px`;
-        loaderFly.style.width = `${target.width}px`;
-        loaderFly.style.height = `${target.height}px`;
         document.body.classList.add("is-loaded");
         window.setTimeout(() => {
           document.body.classList.add("is-fly-complete");
@@ -4148,8 +4321,9 @@
     }, { once: true });
 
   </script>
+  <script src="hero-fly-layout.js?v=5"></script>
   <script src="hero-fly-hover.js?v=1"></script>
-  <script src="hero-header-handoff.js?v=1"></script>
+  <script src="hero-header-handoff.js?v=2"></script>
   <script src="avalike-transition.js?v=6"></script>
   <script src="mendi-transition.js?v=1"></script>
 </body>
