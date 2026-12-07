@@ -11,6 +11,9 @@ body > main:not(.avalike-live-player-ancestor) {
 }
 
 @media (min-width: 1600px) {
+  body .visuals-screen {
+    margin-top: -80px;
+  }
   body .hero__nav {
     left: var(--page-padding);
   }
@@ -30,11 +33,17 @@ body > main:not(.avalike-live-player-ancestor) {
   body .back-to-top {
     right: calc(var(--page-grid-outer) + var(--case-page-x, 36px));
   }
-  /* Keep the hero artwork and status against the viewport, beyond the centered canvas. */
+  /* Match the hero content to the case content inside the centered canvas. */
   body .hero { overflow: visible; }
+  body .hero__intro .hero__top-links {
+    margin-left: 0;
+  }
   body .hero__katya,
   body .hero__status {
-    right: calc(var(--page-padding) - var(--page-grid-outer));
+    right: var(--page-padding);
+  }
+  body .hero__katya {
+    margin-right: 0;
   }
 }
 

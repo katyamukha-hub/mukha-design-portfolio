@@ -16,7 +16,9 @@
     } else {
       const menuLinks = hero.querySelectorAll('.hero__nav a');
       const anchor = menuLinks[innerWidth < 1000 ? 1 : 2];
-      if (anchor) {
+      if (innerWidth >= 1600) {
+        intro.style.left = getComputedStyle(hero).paddingLeft;
+      } else if (anchor) {
         intro.style.left = `${anchor.getBoundingClientRect().left - hero.getBoundingClientRect().left}px`;
       }
       fly.style.margin = '0';
