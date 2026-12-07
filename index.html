@@ -2389,8 +2389,20 @@
     }
 
     .facts-screen__fact h2 {
-      margin-top: 0;
+      margin-top: 8px;
     }
+
+    .facts-screen__fact-title {
+      display: block;
+      width: calc(var(--fact-title-width) * var(--fact-title-scale, 1));
+      max-width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 700px) {
+      .facts-screen__fact-title { --fact-title-scale: 0.785714286; }
+    }
+
 
     .case-screen__caption,
     .case-screen__count {
@@ -2790,13 +2802,13 @@
       </div>
       <article class="facts-screen__fact facts-screen__fact--one">
         <span>факт (1 — 3)</span>
-        <h2>окончила мгту им. баумана</h2>
+        <h2><img class="facts-screen__fact-title" src="fact1.svg" alt="окончила мгту им. баумана" width="412" height="26" style="--fact-title-width: 412px"></h2>
         <p>Изучала теоретическую и&nbsp;прикладную оптику, электронику, прикладную механику, цифровую обработку сигналов и&nbsp;проектирование оптических приборов.</p>
         <img class="facts-screen__baumanka" src="assets/images/baumanka-notes.png" alt="Заметки по инженерному проекту" width="348" height="246">
       </article>
       <article class="facts-screen__fact facts-screen__fact--two">
         <span>факт (2 — 3)</span>
-        <h2>веду художественную практику</h2>
+        <h2><img class="facts-screen__fact-title" src="fact2.svg" alt="веду художественную практику" width="482" height="23" style="--fact-title-width: 482px"></h2>
         <p>Веду долгосрочные персональные документальные фотопроекты.</p>
         <p>Финалист PORTRAITS – Hellerau Photography Award, финалист конкурса журнала «Отпечаток».</p>
         <p>Коллективная выставка финалистов PORTRAITS – Hellerau Photography Award в&nbsp;Дрездене, коллективная выставка «Фотокнига: документ, история, объект» в&nbsp;PENNLAB Gallery.</p>
@@ -2804,7 +2816,7 @@
       </article>
       <article class="facts-screen__fact facts-screen__fact--three">
         <span>факт (3 — 3)</span>
-        <h2>сняла проект про почту россии</h2>
+        <h2><img class="facts-screen__fact-title" src="fact3.svg" alt="сняла проект про почту россии" width="412" height="26" style="--fact-title-width: 412px"></h2>
         <p>Я&nbsp;проехала более 6000 км по России, сняла 150+ почтовых отделений.<br>Проект попал в шорт-лист журнала «Отпечаток» и&nbsp;опубликован на ресурсе <a href="https://colta.ru/galleries/specials/29544-fotoproekt-katya-muha-otdeleniya#ad-image-0" target="_blank" rel="noopener noreferrer">colta</a>.</p>
       </article>
       <div class="facts-screen__gallery" id="post-office-gallery" aria-label="Фотографии проекта о почте России">
