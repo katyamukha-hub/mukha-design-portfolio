@@ -108,8 +108,8 @@
       --font-primary-floating-gap: calc(var(--font-primary-line-height) * 1.6071429);
       /* Avalike reference: x-height 27.388 in a 39-unit SVG. */
       --case-heading-height: 30.896px;
-      --heading-x-height: calc(var(--case-heading-height) * 0.702256410);
-      --friends-heading-height: 90px;
+      --heading-x-height: min(calc(var(--case-heading-height) * 27.388 / 39), calc((var(--page-grid-width, 100vw) - 2 * var(--page-padding)) * 17.978 / 457));
+      --friends-heading-height: calc(var(--heading-x-height) * 102 / 23.135);
     }
 
     * {
@@ -393,12 +393,6 @@
       transition: opacity 180ms ease;
     }
 
-    @media (max-width: 700px) {
-      :root {
-        --hero-fly-width: 66.7648px;
-        --hero-fly-height: 77.0048px;
-      }
-    }
 
     /* Effect preset: "закрашивание мушки" — toggle .hero__mukha-overlay on to restore. */
     .hero__mukha-overlay {
@@ -1024,7 +1018,7 @@
     }
 
     #avalike-title {
-      height: var(--case-heading-height);
+      height: calc(var(--heading-x-height) * 39 / 27.388);
     }
 
     #skillshare-title,
@@ -1069,10 +1063,10 @@
       letter-spacing: var(--font-primary-letter-spacing);
     }
 
-    /* Second-level fact headings retain their own 32px / 38px type scale. */
+    /* Fact headings use the primary CoFo Sans family. */
     .facts-screen__fact h2 {
       display: block;
-      font-family: "CoFo Drifter VF Trial", var(--font-primary-family);
+      font-family: var(--font-primary-family);
       margin: 10px 0 24px;
       font-size: 28px;
       font-weight: 400;
@@ -1095,7 +1089,7 @@
 
     .facts-screen__fact--one h2 {
       margin: 4px 0 0;
-      font-family: "CoFo Drifter VF Trial", var(--font-primary-family);
+      font-family: var(--font-primary-family);
       font-size: 28px;
       font-weight: 400;
       line-height: 38px;
@@ -1125,7 +1119,7 @@
 
     .facts-screen__fact--two h2 {
       margin: 4px 0 0;
-      font-family: "CoFo Drifter VF Trial", var(--font-primary-family);
+      font-family: var(--font-primary-family);
       font-size: 28px;
       font-weight: 400;
       line-height: 38px;
@@ -2050,15 +2044,6 @@
     }
 
     @media (max-width: 767px) {
-      :root {
-        /* The 646-unit facts heading is widest per unit of lowercase height.
-           Use all 12 columns between the existing page gutters as the shared limit. */
-        --heading-x-height: calc((calc(100 * var(--page-grid-vw, 1vw)) - 2 * var(--page-padding)) * 28.514 / 646);
-        --case-heading-height: calc(var(--heading-x-height) * 39 / 27.388);
-        /* Three lines: measure lowercase letters in one line, not the whole block. */
-        --friends-heading-height: calc(var(--heading-x-height) * 102 / 23.135);
-      }
-
       .facts-screen__gallery img:nth-child(n),
       .facts-screen__gallery img:nth-child(n):hover {
         transform: none;
@@ -2286,9 +2271,17 @@
       letter-spacing: var(--font-primary-letter-spacing);
     }
 
+    .contacts-screen__status {
+      font-size: calc(var(--font-primary-size) - 2px);
+    }
+
+    @media (max-width: 767px) {
+      .contacts-screen__status {
+        font-size: calc(var(--font-body-size) - 2px);
+      }
+    }
+
     .case-screen__index,
-    .case-screen__caption,
-    .case-screen__count,
     .facts-screen__fact > span {
       font-family: var(--font-caption-family);
       font-size: var(--font-caption-size);
@@ -2378,13 +2371,6 @@
       }
     }
 
-    @media (700px <= width <= 767px) {
-      :is(#avalike-title, #skillshare-title) {
-        --case-heading-height: 24.7168px;
-        --heading-x-height: calc(var(--case-heading-height) * 0.702256410);
-      }
-    }
-
     @media (max-width: 767px) {
       .hero__status,
       .contacts-screen__status {
@@ -2399,6 +2385,26 @@
     .facts-screen__fact > span {
       font-family: var(--font-primary-family);
       font-weight: 400;
+      line-height: 16px;
+    }
+
+    .facts-screen__fact h2 {
+      margin-top: 0;
+    }
+
+    .case-screen__caption,
+    .case-screen__count {
+      font-family: var(--font-caption-family);
+      font-size: 15px;
+      font-weight: var(--font-caption-weight);
+      line-height: 24px;
+      letter-spacing: var(--font-caption-letter-spacing);
+    }
+
+    @media (max-width: 767px) {
+      .contacts-screen__status {
+        font-size: calc(var(--font-body-size) - 2px);
+      }
     }
 
     @media (min-width: 1000px) {
@@ -2415,8 +2421,161 @@
       }
     }
 
+    /* Keep the navigation attached to the viewport at every desktop width. */
+    .hero__header {
+      position: fixed;
+      z-index: 30;
+    }
+
+    @media (max-width: 700px) {
+      .facts-screen__gallery {
+        --photo-width: 40.8333333333px;
+        /* Shrink both gaps together, retaining the photo size at 700px. */
+        --photo-row-gap: max(0px, calc((100vw - 2 * var(--page-padding) - 245px) * 0.1513761468));
+      }
+      .facts-screen__fact h2 {
+        font-size: 22px;
+        line-height: 28px;
+      }
+    }
+    .visuals-screen {
+      padding: 52px var(--page-padding) 86px;
+    }
+
+    .visuals-screen__title {
+      display: block;
+      width: auto;
+      height: calc(var(--heading-x-height) * 32 / 17.978);
+      max-width: none;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .visuals-screen__grid {
+      --visual-card-size: min(430px, calc((var(--page-grid-width, 100vw) - 2 * var(--page-padding) - 32px) / 3));
+      display: flex;
+      gap: 16px;
+      max-width: 1322px;
+      margin-top: 43px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .visuals-screen__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .visuals-pagination {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 1322px;
+      margin-top: 16px;
+    }
+
+    .visuals-pagination__dot {
+      display: grid;
+      place-items: center;
+      width: 14px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .visuals-pagination__dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d0cfcd;
+      transition: background-color 180ms ease;
+    }
+
+    .visuals-pagination__dot[aria-current="true"]::before {
+      background: #858481;
+    }
+
+    .visuals-pagination__dot:focus-visible {
+      outline: 1px solid #858481;
+      outline-offset: 1px;
+      border-radius: 50%;
+    }
+
+    .visuals-card {
+      flex: 0 0 var(--visual-card-size);
+      height: var(--visual-card-size);
+      display: grid;
+      place-items: center;
+      position: relative;
+      min-width: 0;
+      margin: 0;
+      aspect-ratio: 1;
+      overflow: hidden;
+      background: #f1f0ef;
+      border-radius: 20px;
+      corner-shape: squircle;
+    }
+
+    .visuals-card--wide {
+      flex-basis: calc(2 * var(--visual-card-size) + 16px);
+      aspect-ratio: auto;
+    }
+
+    .visuals-card__scroll {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      padding: 46px 20px 0;
+    }
+
+    .visuals-card__scroll > img {
+      display: block;
+      width: 644px;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    .visuals-card__scroll.is-autoscrolling {
+      overflow-y: hidden;
+    }
+
+    .visuals-card > img,
+    .visuals-card > video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    .visuals-card--artwork {
+      background: transparent;
+    }
+
+    .visuals-card--artwork > img {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: auto;
+      transform: translateY(-50%);
+    }
+
+    @media (max-width: 700px) {
+      .visuals-screen { padding-top: 40px; }
+      .visuals-screen__grid {
+        --visual-card-size: 212px;
+      }
+      .visuals-screen__title { filter: url(#mobile-heading-ink); }
+    }
+
   </style>
-  <link rel="stylesheet" href="mobile-navigation.css?v=burger530" />
+  <link rel="stylesheet" href="mobile-navigation.css?v=matching-arrows" />
   <link rel="stylesheet" href="email-toast.css?v=footer-12" />
   <script src="email-toast.js?v=footer-3" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css?v=grid32" />
@@ -2443,7 +2602,7 @@
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute; pointer-events:none; overflow:hidden">
     <defs>
       <filter id="mobile-heading-ink" color-interpolation-filters="sRGB">
-        <feFlood flood-color="#212222" result="ink" />
+        <feFlood flood-color="#1E1E1E" result="ink" />
         <feComposite in="ink" in2="SourceAlpha" operator="in" />
       </filter>
     </defs>
@@ -2481,8 +2640,8 @@
           <span class="hero__line">в&nbsp;<em class="hero__photo-trigger" tabindex="0">документальной <span class="hero__photo-word">фотографии<span class="hero__photo-cue" aria-hidden="true"><span class="hero__photo-thumbs"><img src="assets/photo/3.png" alt="" width="932" height="1030"><img src="assets/photo/4.png" alt="" width="776" height="1036"><img src="assets/photo/5.png" alt="" width="796" height="1047"></span></span></span></em></span>
         </p>
         <div class="hero__top-links">
-          <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><span>cv</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
-          <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><span>telegram</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
+          <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><span>cv</span><svg class="hero__link-arrow" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.82184 13.7499L7.69984 12.6279L12.6278 7.69989H-0.000156224V6.07189H12.6718L7.69984 1.09989L8.79984 -0.000109553L14.9598 6.20389V7.56789L8.82184 13.7499Z"/></svg></a>
+          <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><span>telegram</span><svg class="hero__link-arrow" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.82184 13.7499L7.69984 12.6279L12.6278 7.69989H-0.000156224V6.07189H12.6718L7.69984 1.09989L8.79984 -0.000109553L14.9598 6.20389V7.56789L8.82184 13.7499Z"/></svg></a>
         </div>
       </div>
 
@@ -2598,6 +2757,24 @@
       </div>
     </section>
 
+    <section class="visuals-screen" id="visuals" aria-labelledby="visuals-title">
+      <img class="visuals-screen__title" id="visuals-title" src="visuals.svg" alt="Визуальные работы и концепты">
+      <div class="visuals-screen__grid" tabindex="0" role="region" aria-label="Визуальные работы — горизонтальная прокрутка">
+        <!-- Add artwork or video inside each card; wide cards span two columns. -->
+        <figure class="visuals-card visuals-card--artwork" data-visual-slot="1">
+          <img src="assets/images/visuals/mendi%20logo%20on%20image.png" alt="Визуальная концепция Mendi" width="1747" height="2048" loading="lazy" decoding="async">
+        </figure>
+        <figure class="visuals-card" data-visual-slot="3">
+          <img src="assets/images/visuals/mendi%20mocup.png" alt="Мокап приложения Mendi" width="430" height="430" loading="lazy" decoding="async">
+        </figure>
+        <figure class="visuals-card visuals-card--wide" data-visual-slot="2" aria-label="Raw Models">
+          <div class="visuals-card__scroll" tabindex="0" role="region" aria-label="Прокрутка визуала Raw Models">
+            <img src="assets/images/visuals/raw_models.png" alt="Визуальная концепция Raw Models" width="1188" height="2048" loading="lazy" decoding="async">
+          </div>
+        </figure>
+      </div>
+    </section>
+
     <section class="facts-screen" id="facts" aria-labelledby="facts-title">
       <img class="facts-screen__title" id="facts-title" src="facts.svg" alt="Пара фактов обо мне">
       <span class="facts-screen__marker" style="--marker-x:calc(30.4167 * var(--page-grid-vw, 1vw));--marker-y:122px">1</span>
@@ -2708,8 +2885,8 @@
   <noscript><style>[data-media-skeleton]::after { display: none; } [data-media-skeleton] > :is(img, video) { visibility: visible; }</style></noscript>
 
   <nav class="hero__top-links hero__top-links--floating" aria-label="CV и Telegram при прокрутке">
-    <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><span>cv</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
-    <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><span>telegram</span><img class="hero__link-arrow" src="assets/Icons/arrow.svg" alt=""></a>
+    <a href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><span>cv</span><svg class="hero__link-arrow" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.82184 13.7499L7.69984 12.6279L12.6278 7.69989H-0.000156224V6.07189H12.6718L7.69984 1.09989L8.79984 -0.000109553L14.9598 6.20389V7.56789L8.82184 13.7499Z"/></svg></a>
+    <a href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><span>telegram</span><svg class="hero__link-arrow" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.82184 13.7499L7.69984 12.6279L12.6278 7.69989H-0.000156224V6.07189H12.6718L7.69984 1.09989L8.79984 -0.000109553L14.9598 6.20389V7.56789L8.82184 13.7499Z"/></svg></a>
   </nav>
   <script>
     const homePageEvents = new AbortController();
@@ -2986,7 +3163,7 @@
         const infoBottom = section.querySelector(".case-screen__info").getBoundingClientRect().bottom;
         const nextImageTop = index + 1 < allCaseScreens.length
           ? getCaseMedia(allCaseScreens[index + 1]).getBoundingClientRect().top
-          : document.querySelector(".facts-screen__title").getBoundingClientRect().top;
+          : document.querySelector(".visuals-screen__title").getBoundingClientRect().top;
         const originalGap = Math.max(0, nextImageTop - footerBottom);
         const contentBottom = Math.max(footerBottom, infoBottom) - sectionBounds.top;
         return Math.max(contentBottom, sectionBounds.height - originalGap / 2);
@@ -4321,7 +4498,8 @@
     }, { once: true });
 
   </script>
-  <script src="hero-fly-layout.js?v=5"></script>
+  <script src="hero-fly-layout.js?v=6"></script>
+  <script src="visuals-autoscroll.js?v=4"></script>
   <script src="hero-fly-hover.js?v=1"></script>
   <script src="hero-header-handoff.js?v=2"></script>
   <script src="avalike-transition.js?v=6"></script>

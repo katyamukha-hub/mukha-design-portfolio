@@ -146,7 +146,7 @@
     const init = document.createElement("script");
     init.textContent = "(() => {\n" + source.textContent + "\n})();";
     appendScript(init);
-    await Promise.all([loadScript("case-shared.js"), loadScript("case-chrome.js?v=footer-3")]);
+    await Promise.all([loadScript("case-shared.js"), loadScript("case-chrome.js?v=matching-arrows")]);
   };
 
   link.addEventListener("click", async (event) => {

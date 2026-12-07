@@ -1,5 +1,5 @@
-/* Shared mobile menu surfaces; use the opaque site colour without blur support. */
-@media (max-width: 767px) {
+/* Shared menu surfaces at every viewport width. */
+@media (min-width: 0px) {
   :root {
     --mobile-menu-surface: var(--background, var(--case-bg, #f8f8f7));
     --mobile-menu-blur: 30px;

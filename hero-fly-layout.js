@@ -9,26 +9,26 @@
   const fit = () => {
     frame = 0;
     if (suspended || !hero.isConnected) return;
-    if (innerWidth <= 700) {
-      for (const property of ['top', 'left', 'margin', 'translate']) fly.style.removeProperty(property);
+    const mobile = innerWidth <= 700;
+    if (mobile) {
+      for (const property of ['left', 'margin', 'translate']) fly.style.removeProperty(property);
       intro.style.removeProperty('left');
-      return;
+    } else {
+      const menuLinks = hero.querySelectorAll('.hero__nav a');
+      const anchor = menuLinks[innerWidth < 1000 ? 1 : 2];
+      if (anchor) {
+        intro.style.left = `${anchor.getBoundingClientRect().left - hero.getBoundingClientRect().left}px`;
+      }
+      fly.style.margin = '0';
+      fly.style.translate = 'none';
     }
-    const menuLinks = hero.querySelectorAll('.hero__nav a');
-    const anchor = menuLinks[innerWidth < 1000 ? 1 : 2];
-    if (anchor) {
-      intro.style.left = `${anchor.getBoundingClientRect().left - hero.getBoundingClientRect().left}px`;
-    }
-    // Keep the right edge aligned to the copy, with the bottom 20px below its top.
-    // offset coordinates exclude entrance/parallax transforms.
-    fly.style.margin = '0';
-    fly.style.translate = 'none';
+    // Use layout coordinates so entrance and scroll transforms do not affect placement.
     const copyStyle = getComputedStyle(intro);
     const flyStyle = getComputedStyle(fly);
     const top = parseFloat(copyStyle.top) + (parseFloat(copyStyle.marginTop) || 0);
     const left = parseFloat(copyStyle.left) + (parseFloat(copyStyle.marginLeft) || 0);
-    fly.style.top = `${top + 20 - parseFloat(flyStyle.height)}px`;
-    fly.style.left = `${left - parseFloat(flyStyle.width)}px`;
+    fly.style.top = `${top - (mobile ? 20 : 0) - parseFloat(flyStyle.height)}px`;
+    if (!mobile) fly.style.left = `${left - 20 - parseFloat(flyStyle.width)}px`;
   };
   const schedule = () => { if (!frame && !suspended) frame = requestAnimationFrame(fit); };
   window.addEventListener('resize', schedule, { passive: true, signal: events.signal });

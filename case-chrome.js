@@ -12,8 +12,8 @@
         <a href="https://mukha.design/#contacts">контакты</a>
       </nav>
       <nav class="portfolio-header__actions" aria-label="CV и Telegram">
-        <a class="portfolio-header__action" href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><img class="portfolio-header__arrow" src="assets/Icons/arrow.svg" alt="">cv</a>
-        <a class="portfolio-header__action" href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><img class="portfolio-header__arrow" src="assets/Icons/arrow.svg" alt="">telegram</a>
+        <a class="portfolio-header__action" href="assets/files/katya-mukha-cv.pdf" target="_blank" rel="noreferrer"><svg class="portfolio-header__arrow" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.82184 13.7499L7.69984 12.6279L12.6278 7.69989H-0.000156224V6.07189H12.6718L7.69984 1.09989L8.79984 -0.000109553L14.9598 6.20389V7.56789L8.82184 13.7499Z"/></svg>cv</a>
+        <a class="portfolio-header__action" href="https://t.me/katyamukha" target="_blank" rel="noreferrer"><svg class="portfolio-header__arrow" viewBox="0 0 15 14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.82184 13.7499L7.69984 12.6279L12.6278 7.69989H-0.000156224V6.07189H12.6718L7.69984 1.09989L8.79984 -0.000109553L14.9598 6.20389V7.56789L8.82184 13.7499Z"/></svg>telegram</a>
       </nav>
     `;
   footer.innerHTML = `
@@ -50,7 +50,7 @@
     definitions.setAttribute('height', '0');
     definitions.setAttribute('aria-hidden', 'true');
     definitions.style.cssText = 'position:absolute;pointer-events:none;overflow:hidden';
-    definitions.innerHTML = '<defs><filter id="mobile-heading-ink" color-interpolation-filters="sRGB"><feFlood flood-color="#212222" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter></defs>';
+    definitions.innerHTML = '<defs><filter id="mobile-heading-ink" color-interpolation-filters="sRGB"><feFlood flood-color="#1E1E1E" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter></defs>';
     document.body.appendChild(definitions);
   }
   mobile.addEventListener('change', syncMobileChrome);
