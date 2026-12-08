@@ -942,7 +942,7 @@
     }
 
     #case-avalike .case-screen__info {
-      --case-info-top: 106.5px;
+      --case-info-top: 74.5px;
     }
 
     #case-avalike .case-screen__content {
@@ -951,7 +951,7 @@
 
     #case-skillshare .case-screen__info,
     #case-mendi .case-screen__info {
-      --case-info-top: 126.5px;
+      --case-info-top: 94.5px;
     }
 
     #case-friends .case-screen__info {
@@ -1264,6 +1264,12 @@
       font-weight: 400;
       line-height: 6px;
       letter-spacing: 0.06em;
+    }
+
+    @media (width < 600px) {
+      .facts-screen__photo figcaption {
+        display: none;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2578,6 +2584,60 @@
       transform: translateY(-50%);
     }
 
+    .visuals-card--mendi {
+      isolation: isolate;
+    }
+
+    .visuals-card--mendi > .visuals-card__background {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+      filter: url(#mendi-foliage-motion);
+      animation: mendi-landscape-drift 7s ease-in-out infinite alternate;
+    }
+
+    .visuals-card--mendi > .visuals-card__logo {
+      top: 50%;
+      left: 50%;
+      width: 53.52%;
+      height: auto;
+      transform: translate(-50%, -50%);
+    }
+
+    .visuals-card--mendi > .visuals-card__sign {
+      top: 29%;
+      left: 50%;
+      width: 16%;
+      height: auto;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: mendi-flower-turn 18s linear infinite;
+    }
+
+    @keyframes mendi-flower-turn {
+      0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+      25% { transform: translate(-50%, -56%) rotate(90deg) scale(1.08); }
+      50% { transform: translate(-50%, -50%) rotate(180deg) scale(1); }
+      75% { transform: translate(-50%, -44%) rotate(270deg) scale(1.08); }
+      100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+    }
+
+    @keyframes mendi-landscape-drift {
+      0% { transform: translate(-3%, 2%) rotate(-1deg) scale(1.16); }
+      50% { transform: translate(2%, -1%) rotate(0.5deg) scale(1.29); }
+      100% { transform: translate(-1%, -3%) rotate(1deg) scale(1.42); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .visuals-card--mendi > .visuals-card__sign { animation: none; }
+      .visuals-card--mendi > .visuals-card__background {
+        animation: none;
+        filter: none;
+      }
+    }
+
     @media (max-width: 700px) {
       .visuals-screen { padding-top: 40px; }
       .visuals-screen__grid {
@@ -2616,6 +2676,14 @@
       <filter id="mobile-heading-ink" color-interpolation-filters="sRGB">
         <feFlood flood-color="#1E1E1E" result="ink" />
         <feComposite in="ink" in2="SourceAlpha" operator="in" />
+      </filter>
+      <filter id="mendi-foliage-motion" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="8" result="breeze">
+          <animate attributeName="baseFrequency" values="0.012 0.028;0.015 0.024;0.012 0.028" dur="8s" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="breeze" scale="3" xChannelSelector="R" yChannelSelector="G">
+          <animate attributeName="scale" values="3;6;3" dur="5s" repeatCount="indefinite" />
+        </feDisplacementMap>
       </filter>
     </defs>
   </svg>
@@ -2687,7 +2755,7 @@
 
     <section class="case-screen" id="case-avalike" aria-labelledby="avalike-title">
       <div class="case-screen__info">
-        <p class="case-screen__index">(1 — 3)</p>
+        <p class="case-screen__index">Case (1 — 3)</p>
         <img class="case-screen__logo" id="avalike-title" src="avalike.svg" alt="Avalike">
         <p class="case-screen__description">Платформа для создания,<br> поиска и&nbsp;монетизации<br> AI агентов</p>
         <p class="case-screen__result"><strong>Результат:</strong> запустили бета-версию платформы и монетизацию. Переработка сценария создания персонажа сократила время его прохождения на 40% и увеличила долю завершений на 25–30%. После запуска появились первые платящие пользователи.</p>
@@ -2712,7 +2780,7 @@
 
     <section class="case-screen" id="case-skillshare" aria-labelledby="skillshare-title">
       <div class="case-screen__info">
-        <p class="case-screen__index">(2 — 3)</p>
+        <p class="case-screen__index">Case (2 — 3)</p>
         <img class="case-screen__logo" id="skillshare-title" src="Skillshare.svg" alt="Skillshare">
         <p class="case-screen__description">Платформа для обучения<br> и&nbsp;развития творческих<br> навыков</p>
         <div class="case-screen__rule" aria-hidden="true"></div>
@@ -2732,7 +2800,7 @@
 
     <section class="case-screen" id="case-mendi" aria-labelledby="mendi-title">
       <div class="case-screen__info">
-        <p class="case-screen__index">(3 — 3)</p>
+        <p class="case-screen__index">Case (3 — 3)</p>
         <img class="case-screen__logo" id="mendi-title" src="Mendi.svg" alt="Mendi">
         <p class="case-screen__description">Приложение, которое позволяет следить за приемом лекарств.</p>
         <p class="case-screen__result">Спроектировала поиск и добавление лекарств, отметку приёма и просмотр статистики.</p>
@@ -2773,8 +2841,10 @@
       <img class="visuals-screen__title" id="visuals-title" src="visuals.svg" alt="Визуальные работы и концепты">
       <div class="visuals-screen__grid" tabindex="0" role="region" aria-label="Визуальные работы — горизонтальная прокрутка">
         <!-- Add artwork or video inside each card; wide cards span two columns. -->
-        <figure class="visuals-card visuals-card--artwork" data-visual-slot="1">
-          <img src="assets/images/visuals/mendi%20logo%20on%20image.png" alt="Визуальная концепция Mendi" width="1747" height="2048" loading="lazy" decoding="async">
+        <figure class="visuals-card visuals-card--artwork visuals-card--mendi" data-visual-slot="1" aria-label="Визуальная концепция Mendi">
+          <img class="visuals-card__background" src="assets/images/visuals/mendi%20%20image%20under%20logo.png" alt="" width="767" height="898" loading="lazy" decoding="async">
+          <img class="visuals-card__logo" src="assets/images/visuals/mendi%20logo.svg" alt="Визуальная концепция Mendi" loading="lazy" decoding="async">
+          <img class="visuals-card__sign" src="assets/images/visuals/logo%20mendi%20sign.svg" alt="" width="63" height="63" loading="lazy" decoding="async">
         </figure>
         <figure class="visuals-card" data-visual-slot="3">
           <img src="assets/images/visuals/mendi%20mocup.png" alt="Мокап приложения Mendi" width="430" height="430" loading="lazy" decoding="async">

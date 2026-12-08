@@ -1,0 +1,14 @@
+<svg width="63" height="63" viewBox="0 0 63 63" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="logo_inner" data-figma-trr="r10u4.5-0f">
+<path d="M31.5754 3.66614C30.0815 3.61646 28.3938 3.7486 26.0043 7.56646C25.2419 8.78476 23.8412 11.7707 24.3189 12.0791C24.9544 12.4895 28.8659 9.05226 30.7648 8.89057C33.4534 8.66165 35.1507 5.86639 36.4588 3.00477C37.3099 1.14279 33.2437 3.72162 31.5754 3.66614Z" fill="white"/>
+</g>
+<use xlink:href="#logo_inner" transform="translate(-12.3341 24.207) rotate(-36)"/>
+<use xlink:href="#logo_inner" transform="translate(-8.08403 51.0406) rotate(-72)"/>
+<use xlink:href="#logo_inner" transform="translate(11.1267 70.2513) rotate(-108)"/>
+<use xlink:href="#logo_inner" transform="translate(37.9603 74.5014) rotate(-144)"/>
+<use xlink:href="#logo_inner" transform="translate(62.1673 62.1673) rotate(180)"/>
+<use xlink:href="#logo_inner" transform="translate(74.5014 37.9603) rotate(144)"/>
+<use xlink:href="#logo_inner" transform="translate(70.2513 11.1267) rotate(108)"/>
+<use xlink:href="#logo_inner" transform="translate(51.0406 -8.08404) rotate(72)"/>
+<use xlink:href="#logo_inner" transform="translate(24.2069 -12.3341) rotate(36)"/>
+</svg>
