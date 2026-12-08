@@ -5,18 +5,6 @@
 
   const events = new AbortController();
   const track = viewport.closest('.visuals-screen__grid');
-  track?.addEventListener('wheel', event => {
-    if (event.ctrlKey || suspended || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-    const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
-    const delta = event.deltaY * multiplier;
-    const remaining = track.scrollWidth - track.clientWidth;
-    // Let page scrolling resume naturally at either end of the strip.
-    if ((delta > 0 && track.scrollLeft < remaining - 1) ||
-        (delta < 0 && track.scrollLeft > 1)) {
-      event.preventDefault();
-      track.scrollLeft += delta;
-    }
-  }, { passive: false, signal: events.signal });
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cards = [...track.querySelectorAll('.visuals-card')];
   const pagination = document.createElement('nav');
