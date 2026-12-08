@@ -76,3 +76,46 @@
     .portfolio-header__toggle span { transition-duration: 0ms; }
   }
 }
+
+/* Keep the frosted surface outside the inverted lettering layer. */
+body.case-active:has(.hero)::before,
+body:has(.hero__nav.is-open)::before,
+body:has(.portfolio-header)::before {
+  content: "";
+  position: fixed;
+  z-index: 29;
+  top: 10px;
+  left: calc(var(--page-padding, var(--page-x, 20px)) - 8px);
+  right: calc(var(--page-padding, var(--page-x, 20px)) - 8px);
+  height: 46px;
+  pointer-events: none;
+  background: var(--mobile-menu-surface);
+  -webkit-backdrop-filter: blur(var(--mobile-menu-blur));
+  backdrop-filter: blur(var(--mobile-menu-blur));
+}
+body:has(.hero__nav.is-open)::before,
+body:has(.portfolio-header.is-open)::before { height: 154px; }
+
+body .hero__nav::before,
+body .portfolio-header::before { content: none !important; }
+
+body .hero__nav,
+body .portfolio-header { isolation: auto; }
+
+body .hero__header,
+body .hero__top-links--floating,
+body .portfolio-header {
+  mix-blend-mode: difference;
+}
+
+body .hero__nav,
+body .hero__nav a,
+body .hero__nav-toggle,
+body .hero__top-links--floating,
+body .hero__top-links--floating a,
+body .portfolio-header,
+body .portfolio-header a,
+body .portfolio-header__toggle {
+  color: #fff !important;
+}
+body .portfolio-header__toggle span { background: currentColor; }

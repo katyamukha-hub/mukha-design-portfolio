@@ -2470,7 +2470,7 @@
     }
 
     .visuals-screen__grid {
-      --visual-card-size: min(430px, calc((var(--page-grid-width, 100vw) - 2 * var(--page-padding) - 32px) / 3));
+      --visual-card-size: min(344px, calc((var(--page-grid-width, 100vw) - 2 * var(--page-padding) - 32px) / 3));
       display: flex;
       gap: 16px;
       max-width: 1322px;
@@ -2537,7 +2537,7 @@
     }
 
     .visuals-card--wide {
-      flex-basis: calc(2 * var(--visual-card-size) + 16px);
+      flex-basis: calc(2 * var(--visual-card-size) + 12.8px);
       aspect-ratio: auto;
     }
 
@@ -2604,6 +2604,22 @@
       width: 53.52%;
       height: auto;
       transform: translate(-50%, -50%);
+      animation: mendi-logo-original 12s ease-in-out infinite;
+    }
+
+    .visuals-card--mendi > .visuals-card__logo--alternate {
+      filter: brightness(0) invert(1);
+      animation-name: mendi-logo-alternate;
+    }
+
+    @keyframes mendi-logo-original {
+      0%, 35%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      45%, 85% { opacity: 0; transform: translate(-50%, -46%) scale(0.96); }
+    }
+
+    @keyframes mendi-logo-alternate {
+      0%, 35%, 100% { opacity: 0; transform: translate(-50%, -54%) scale(0.96); }
+      45%, 85% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     }
 
     .visuals-card--mendi > .visuals-card__sign {
@@ -2631,7 +2647,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .visuals-card--mendi > .visuals-card__sign { animation: none; }
+      .visuals-card--mendi > .visuals-card__sign,
+      .visuals-card--mendi > .visuals-card__logo { animation: none; }
+      .visuals-card--mendi > .visuals-card__logo--alternate { display: none; }
       .visuals-card--mendi > .visuals-card__background {
         animation: none;
         filter: none;
@@ -2647,7 +2665,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="mobile-navigation.css?v=matching-arrows" />
+  <link rel="stylesheet" href="mobile-navigation.css?v=inverted-menu" />
   <link rel="stylesheet" href="email-toast.css?v=footer-12" />
   <script src="email-toast.js?v=footer-3" defer></script>
   <link rel="stylesheet" href="mobile-chrome.css?v=grid32" />
@@ -2844,6 +2862,7 @@
         <figure class="visuals-card visuals-card--artwork visuals-card--mendi" data-visual-slot="1" aria-label="Визуальная концепция Mendi">
           <img class="visuals-card__background" src="assets/images/visuals/mendi%20%20image%20under%20logo.png" alt="" width="767" height="898" loading="lazy" decoding="async">
           <img class="visuals-card__logo" src="assets/images/visuals/mendi%20logo.svg" alt="Визуальная концепция Mendi" loading="lazy" decoding="async">
+          <img class="visuals-card__logo visuals-card__logo--alternate" src="assets/images/visuals/mendi%20logo%202.svg" alt="" width="204" height="71" loading="lazy" decoding="async">
           <img class="visuals-card__sign" src="assets/images/visuals/logo%20mendi%20sign.svg" alt="" width="63" height="63" loading="lazy" decoding="async">
         </figure>
         <figure class="visuals-card" data-visual-slot="3">
