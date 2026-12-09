@@ -1,0 +1,4 @@
+# Editor/export scratch files and local source video.
+*.sb-*
+/assets/images/mendi/mendi-case-hero-motion-short.mov
+__pycache__/

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raw Models — предпросмотр анимации</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; padding: 32px 16px; display: grid; place-items: center; background: #f8f8f7; color: #1e1e1e; font: 15px/1.5 Arial, sans-serif; }
+    main { width: min(100%, 430px); }
+    h1 { margin: 0 0 20px; font-size: 21px; font-weight: 400; }
+    .stage { position: relative; width: 100%; overflow: hidden; }
+    .stage > svg { display: block; transform-origin: top left; }
+    .controls, .phases { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+    button { border: 1px solid #d5d4d1; border-radius: 6px; padding: 8px 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+    button:hover { background: #eeedeb; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #ef6012; outline-offset: 3px; }
+    input { min-width: 0; flex: 1; accent-color: #ef6012; }
+    output { font-variant-numeric: tabular-nums; min-width: 44px; }
+    .phases { flex-wrap: wrap; }
+    .phases button { flex: 1; }
+    a { color: inherit; }
+    p { margin: 18px 0 0; color: #686762; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Raw Models · 6 секунд</h1>
+    <div class="stage" role="img" aria-label="Анимация оригинального логотипа Raw Models">
+      <!--RAW_MODELS_SVG-->
+    </div>
+    <div class="controls">
+      <button id="play" type="button">Пауза</button>
+      <input id="timeline" type="range" min="0" max="5.999" step="0.001" value="0" aria-label="Время анимации">
+      <output id="time">0.0 с</output>
+    </div>
+    <div class="phases" aria-label="Этапы анимации">
+      <button type="button" data-time="1.03">Паттерн</button>
+      <button type="button" data-time="2.65">Круг</button>
+      <button type="button" data-time="4">Логотип</button>
+    </div>
+    <p><a href="index.html#visuals">Посмотреть в портфолио</a></p>
+  </main>
+  <script src="raw-models-preview.js"></script>
+</body>
+</html>

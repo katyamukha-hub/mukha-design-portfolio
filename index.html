@@ -2395,7 +2395,7 @@
     }
 
     .facts-screen__fact h2 {
-      margin-top: 2px;
+      margin-top: 6px;
     }
 
     .facts-screen__fact-title {
@@ -2546,6 +2546,19 @@
     .visuals-card--wide {
       flex-basis: calc(2 * var(--visual-card-size) + 12.8px);
       aspect-ratio: auto;
+    }
+
+    .visuals-card--raw-logo {
+      border-radius: 0;
+      corner-shape: round;
+      background: transparent;
+    }
+
+    .visuals-card--raw-logo picture,
+    .visuals-card--raw-logo picture > img {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
     .visuals-card__scroll {
@@ -2835,6 +2848,12 @@
         </figure>
         <figure class="visuals-card" data-visual-slot="3">
           <img src="assets/images/visuals/mendi%20mocup.png" alt="Мокап приложения Mendi" width="430" height="430" loading="lazy" decoding="async">
+        </figure>
+        <figure class="visuals-card visuals-card--raw-logo" data-visual-slot="4" aria-label="Анимация логотипа Raw Models">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/visuals/raw-models-original.svg">
+            <img src="assets/images/visuals/raw-models-animated.svg" alt="Анимация логотипа Raw Models" width="430" height="430" loading="lazy" decoding="async">
+          </picture>
         </figure>
         <figure class="visuals-card visuals-card--wide" data-visual-slot="2" aria-label="Raw Models">
           <div class="visuals-card__scroll" tabindex="0" role="region" aria-label="Прокрутка визуала Raw Models">
