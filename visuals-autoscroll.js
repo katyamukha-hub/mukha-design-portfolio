@@ -1,10 +1,8 @@
 (() => {
-  const viewport = document.querySelector('.visuals-card__scroll');
-  const artwork = viewport?.querySelector('img');
-  if (!artwork) return;
+  const track = document.querySelector('.visuals-screen__grid');
+  if (!track) return;
 
   const events = new AbortController();
-  const track = viewport.closest('.visuals-screen__grid');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cards = [...track.querySelectorAll('.visuals-card')];
   const pagination = document.createElement('nav');
@@ -58,75 +56,79 @@
     pagination.remove();
   }, { once: true });
   updateDots();
-  let visible = false;
-  let suspended = false;
-  let frame = 0;
-  let previousTime = 0;
-  let elapsed = 0;
-  let distance = 0;
-  const pause = 700;
+  track.querySelectorAll('.visuals-card__scroll').forEach(viewport => {
+    const artwork = viewport.querySelector('img');
+    if (!artwork) return;
+    let visible = false;
+    let suspended = false;
+    let frame = 0;
+    let previousTime = 0;
+    let elapsed = 0;
+    let distance = 0;
+    const pause = 700;
 
-  const stop = () => {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    previousTime = 0;
-  };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = 0;
+    };
 
-  const tick = time => {
-    frame = 0;
-    if (previousTime) elapsed += Math.min(time - previousTime, 64);
-    previousTime = time;
-    const duration = Math.max(2400, distance / 200 * 1000);
-    const leg = duration + pause;
-    const phase = elapsed % (2 * leg);
-    const returning = phase >= leg;
-    const progress = Math.max(0, Math.min(1, ((phase % leg) - pause) / duration));
-    // A quick glide through the middle with a soft landing at either end.
-    const eased = progress < 0.5
-      ? 4 * progress * progress * progress
-      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-    viewport.scrollTop = distance * (returning ? 1 - eased : eased);
-    frame = requestAnimationFrame(tick);
-  };
-
-  const update = () => {
-    stop();
-    const automatic = !reducedMotion.matches;
-    viewport.classList.toggle('is-autoscrolling', automatic);
-    if (visible && !suspended && !document.hidden && automatic && distance > 0) {
+    const tick = time => {
+      frame = 0;
+      if (previousTime) elapsed += Math.min(time - previousTime, 64);
+      previousTime = time;
+      const duration = Math.max(2400, distance / 200 * 1000);
+      const leg = duration + pause;
+      const phase = elapsed % (2 * leg);
+      const returning = phase >= leg;
+      const progress = Math.max(0, Math.min(1, ((phase % leg) - pause) / duration));
+      // A quick glide through the middle with a soft landing at either end.
+      const eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      viewport.scrollTop = distance * (returning ? 1 - eased : eased);
       frame = requestAnimationFrame(tick);
-    }
-  };
+    };
 
-  const measure = () => {
-    distance = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
-    update();
-  };
-  const resize = new ResizeObserver(measure);
-  resize.observe(viewport);
-  resize.observe(artwork);
-  const intersection = new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    update();
-  });
-  intersection.observe(viewport);
+    const update = () => {
+      stop();
+      const automatic = !reducedMotion.matches;
+      viewport.classList.toggle('is-autoscrolling', automatic);
+      if (visible && !suspended && !document.hidden && automatic && distance > 0) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
 
-  artwork.addEventListener('load', measure, { signal: events.signal });
-  reducedMotion.addEventListener('change', update, { signal: events.signal });
-  document.addEventListener('visibilitychange', update, { signal: events.signal });
-  window.addEventListener('avalike:leaving-home', event => {
-    suspended = true;
-    update();
-    if (!event.detail?.reversible) events.abort();
-  }, { signal: events.signal });
-  window.addEventListener('avalike:returned-home', () => {
-    suspended = false;
+    const measure = () => {
+      distance = Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+      update();
+    };
+    const resize = new ResizeObserver(measure);
+    resize.observe(viewport);
+    resize.observe(artwork);
+    const intersection = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      update();
+    });
+    intersection.observe(viewport);
+
+    artwork.addEventListener('load', measure, { signal: events.signal });
+    reducedMotion.addEventListener('change', update, { signal: events.signal });
+    document.addEventListener('visibilitychange', update, { signal: events.signal });
+    window.addEventListener('avalike:leaving-home', event => {
+      suspended = true;
+      update();
+      if (!event.detail?.reversible) events.abort();
+    }, { signal: events.signal });
+    window.addEventListener('avalike:returned-home', () => {
+      suspended = false;
+      measure();
+    }, { signal: events.signal });
+    events.signal.addEventListener('abort', () => {
+      stop();
+      resize.disconnect();
+      intersection.disconnect();
+    }, { once: true });
     measure();
-  }, { signal: events.signal });
-  events.signal.addEventListener('abort', () => {
-    stop();
-    resize.disconnect();
-    intersection.disconnect();
-  }, { once: true });
-  measure();
+  });
 })();

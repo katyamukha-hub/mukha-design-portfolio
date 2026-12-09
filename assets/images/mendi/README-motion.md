@@ -17,6 +17,7 @@ Quality validation:
 - Pre-compression compositions saved as PNG. WebM encoded from those PNGs, not from an already-compressed MOV.
 - Compared decoded final-frame RGB against its matching pre-compression PNG on opaque pixels. WebM PSNR 57.50 dB / mean absolute RGB error 0.012 of 255; HEVC PSNR 50.57 dB / mean absolute RGB error 0.497 of 255. Color subsampling/conversion prevents claiming pixel-identical RGB despite the lossless VP9 encoding setting.
 - Sampled the fade in both decoded files. Gap alpha stays 0, the display stays opaque, and the WebM opening and closing frames match exactly.
+- The MOV explicitly tags BT.709 primaries and matrix with the sRGB transfer curve. Schedule frames use the muted dosage label and dark button fill from the Figma reference.
 - Local Chrome playback confirmed at 1902×1290, 10.8 seconds, without a video error. Native decoded HEVC alpha checked; no physical Safari-device playback test was performed.
 - Metrics are in `quality-report.json`. These measurements describe the sampled final frame and do not guarantee that all frames or every presentation/browser scaling mode are identical to PNG.
 
