@@ -1,7 +1,13 @@
 (() => {
   const link = document.querySelector('[data-mendi-link]');
-  const image = link?.querySelector('img');
-  if (!image) return;
+  const cover = link?.querySelector('img, video');
+  if (!cover) return;
+  // Use the supplied poster for the shared-image transition when the home cover is a video.
+  const image = cover instanceof HTMLVideoElement ? new Image(cover.width, cover.height) : cover;
+  if (cover instanceof HTMLVideoElement) {
+    image.src = cover.poster;
+    image.alt = cover.getAttribute('aria-label') || 'Обложка кейса Mendi';
+  }
   if (location.hostname === 'mukha.design') link.href = '/mendi';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let opening = false;
@@ -71,8 +77,8 @@
         opening = false;
         return;
       }
-      const start = image.getBoundingClientRect();
-      const startRadius = getComputedStyle(image).borderRadius;
+      const start = cover.getBoundingClientRect();
+      const startRadius = getComputedStyle(cover).borderRadius;
       const homeContent = [...document.body.children].filter(node => !node.matches('script, .email-toast'));
       const frame = (rect, borderRadius) => ({
         left: `${rect.left}px`, top: `${rect.top}px`,

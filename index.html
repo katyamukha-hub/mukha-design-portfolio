@@ -2815,7 +2815,10 @@
 
       <a class="case-screen__content case-screen__cover-link" href="mendi.html" data-mendi-link aria-label="Смотреть кейс Mendi">
         <figure class="case-screen__visual" data-media-skeleton>
-          <img src="assets/images/mendi/mendi-case-hero.png" width="1901" height="1290" loading="lazy" decoding="async" alt="Интерфейс приложения Mendi">
+          <video poster="assets/images/mendi/mendi-case-hero-motion.poster.png" width="1902" height="1290" autoplay muted playsinline loop preload="metadata" aria-label="Анимированная обложка кейса Mendi">
+            <source src="assets/images/mendi/mendi-case-hero-motion.webm" type="video/webm">
+            <source src="assets/images/mendi/mendi-case-hero-motion.mov" type="video/quicktime">
+          </video>
         </figure>
 
         <footer class="case-screen__footer">
@@ -2862,7 +2865,7 @@
         <figure class="visuals-card visuals-card--raw-logo" data-visual-slot="4" aria-label="Анимация логотипа Raw Models">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/visuals/raw-models-static.svg?v=3">
-            <img src="assets/images/visuals/raw-models-animated.svg?v=3" alt="Анимация логотипа Raw Models" width="430" height="430" loading="lazy" decoding="async">
+            <img src="assets/images/visuals/raw-models-animated.svg?v=6" alt="Анимация логотипа Raw Models" width="430" height="430" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
@@ -4596,6 +4599,6 @@
   <script src="hero-fly-hover.js?v=1"></script>
   <script src="hero-header-handoff.js?v=2"></script>
   <script src="avalike-transition.js?v=6"></script>
-  <script src="mendi-transition.js?v=1"></script>
+  <script src="mendi-transition.js?v=2"></script>
 </body>
 </html>
